@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Strategy Generator - PM Toolkit</title>
+    <link rel="stylesheet" href="product-strategy-generator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="nav-actions">
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to PM Toolkit Hub</a>
+            </div>
+            <h1>🎯 Product Strategy Generator</h1>
+            <p>Develop comprehensive product strategy documents with vision, objectives, competitive analysis, and roadmap priorities</p>
+        </div>
+
+        <!-- Input Mode Toggle -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="form">📝 Structured Form</button>
+            <button class="mode-btn" data-mode="guided">🧭 Guided Wizard</button>
+        </div>
+
+        <!-- Form Mode -->
+        <div class="input-section" id="form-mode">
+            <div class="form-container">
+                <!-- Company & Product Overview -->
+                <div class="form-section">
+                    <h2>🏢 Company & Product Overview</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-name">Company Name *</label>
+                            <input type="text" id="company-name" placeholder="e.g., TechCorp" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" placeholder="e.g., CloudFlow Platform" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="industry">Industry</label>
+                            <select id="industry">
+                                <option value="">Select Industry</option>
+                                <option value="technology">Technology</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="finance">Finance</option>
+                                <option value="education">Education</option>
+                                <option value="retail">Retail</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="media">Media & Entertainment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="market-stage">Market Stage</label>
+                            <select id="market-stage">
+                                <option value="">Select Stage</option>
+                                <option value="startup">Startup</option>
+                                <option value="growth">Growth</option>
+                                <option value="mature">Mature</option>
+                                <option value="declining">Declining</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-overview">Product Overview *</label>
+                        <textarea id="product-overview" rows="3" placeholder="Brief description of your product, its purpose, and current market position" required maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                </div>
+
+                <!-- Vision & Mission -->
+                <div class="form-section">
+                    <h2>🎯 Vision & Mission</h2>
+                    <div class="form-group">
+                        <label for="company-mission">Company Mission</label>
+                        <textarea id="company-mission" rows="2" placeholder="Your company's mission statement" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-vision">Product Vision *</label>
+                        <textarea id="product-vision" rows="3" placeholder="What does success look like for this product in 3-5 years?" required maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vision-timeline">Vision Timeline</label>
+                            <select id="vision-timeline">
+                                <option value="1-year">1 Year</option>
+                                <option value="2-years">2 Years</option>
+                                <option value="3-years" selected>3 Years</option>
+                                <option value="5-years">5 Years</option>
+                                <option value="10-years">10+ Years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="strategic-focus">Strategic Focus</label>
+                            <select id="strategic-focus">
+                                <option value="">Select Focus</option>
+                                <option value="growth">Growth</option>
+                                <option value="innovation">Innovation</option>
+                                <option value="market-expansion">Market Expansion</option>
+                                <option value="efficiency">Efficiency</option>
+                                <option value="customer-experience">Customer Experience</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Analysis -->
+                <div class="form-section">
+                    <h2>📊 Market Analysis</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target-market">Target Market *</label>
+                            <textarea id="target-market" rows="2" placeholder="Primary target customer segments" required maxlength="300"></textarea>
+                            <div class="char-count">0/300</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="market-size">Market Size</label>
+                            <input type="text" id="market-size" placeholder="e.g., $5B TAM, $1B SAM, $100M SOM">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-pain-points">Customer Pain Points *</label>
+                        <textarea id="customer-pain-points" rows="3" placeholder="Key problems your customers face that your product addresses" required maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="value-proposition">Value Proposition *</label>
+                        <textarea id="value-proposition" rows="2" placeholder="How does your product uniquely solve customer problems?" required maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                </div>
+
+                <!-- Competitive Analysis -->
+                <div class="form-section">
+                    <h2>🏆 Competitive Analysis</h2>
+                    <div class="form-group">
+                        <label for="main-competitors">Main Competitors</label>
+                        <textarea id="main-competitors" rows="2" placeholder="List your top 3-5 competitors" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="competitive-advantages">Competitive Advantages</label>
+                            <textarea id="competitive-advantages" rows="3" placeholder="What makes your product better than competitors?" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitive-threats">Competitive Threats</label>
+                            <textarea id="competitive-threats" rows="3" placeholder="Key threats from competitors or market changes" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Competitive Positioning</label>
+                        <div class="positioning-grid">
+                            <div class="positioning-item">
+                                <input type="radio" id="cost-leader" name="positioning" value="cost-leader">
+                                <label for="cost-leader">Cost Leader</label>
+                            </div>
+                            <div class="positioning-item">
+                                <input type="radio" id="differentiator" name="positioning" value="differentiator">
+                                <label for="differentiator">Differentiator</label>
+                            </div>
+                            <div class="positioning-item">
+                                <input type="radio" id="niche-player" name="positioning" value="niche-player">
+                                <label for="niche-player">Niche Player</label>
+                            </div>
+                            <div class="positioning-item">
+                                <input type="radio" id="market-leader" name="positioning" value="market-leader">
+                                <label for="market-leader">Market Leader</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Goals & Objectives -->
+                <div class="form-section">
+                    <h2>🎯 Strategic Goals & Objectives</h2>
+                    <div class="form-group">
+                        <label for="primary-goals">Primary Strategic Goals *</label>
+                        <textarea id="primary-goals" rows="3" placeholder="Top 3-5 strategic goals for the next 12-18 months" required maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="revenue-targets">Revenue Targets</label>
+                            <input type="text" id="revenue-targets" placeholder="e.g., $10M ARR, 150% growth">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-targets">User/Customer Targets</label>
+                            <input type="text" id="user-targets" placeholder="e.g., 100K MAU, 1K enterprise customers">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="success-metrics">Key Success Metrics</label>
+                        <textarea id="success-metrics" rows="2" placeholder="How will you measure success? (KPIs, OKRs, etc.)" maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                </div>
+
+                <!-- Strategic Initiatives -->
+                <div class="form-section">
+                    <h2>⚡ Strategic Initiatives</h2>
+                    <div class="form-group">
+                        <label>Priority Initiatives (Select up to 5)</label>
+                        <div class="initiatives-grid">
+                            <div class="initiative-item">
+                                <input type="checkbox" id="new-features" value="new-features">
+                                <span>New Feature Development</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="market-expansion" value="market-expansion">
+                                <span>Market Expansion</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="customer-acquisition" value="customer-acquisition">
+                                <span>Customer Acquisition</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="partnerships" value="partnerships">
+                                <span>Strategic Partnerships</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="technology-upgrade" value="technology-upgrade">
+                                <span>Technology Upgrade</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="user-experience" value="user-experience">
+                                <span>User Experience Improvement</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="operational-efficiency" value="operational-efficiency">
+                                <span>Operational Efficiency</span>
+                            </div>
+                            <div class="initiative-item">
+                                <input type="checkbox" id="data-analytics" value="data-analytics">
+                                <span>Data & Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="initiative-details">Initiative Details</label>
+                        <textarea id="initiative-details" rows="3" placeholder="Describe your key strategic initiatives and their expected impact" maxlength="600"></textarea>
+                        <div class="char-count">0/600</div>
+                    </div>
+                </div>
+
+                <!-- Roadmap & Timeline -->
+                <div class="form-section">
+                    <h2>🗺️ Roadmap & Timeline</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="short-term-priorities">Short-term Priorities (3-6 months)</label>
+                            <textarea id="short-term-priorities" rows="2" placeholder="Key focus areas for immediate execution" maxlength="300"></textarea>
+                            <div class="char-count">0/300</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="medium-term-priorities">Medium-term Priorities (6-18 months)</label>
+                            <textarea id="medium-term-priorities" rows="2" placeholder="Strategic initiatives for sustained growth" maxlength="300"></textarea>
+                            <div class="char-count">0/300</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="long-term-priorities">Long-term Priorities (18+ months)</label>
+                        <textarea id="long-term-priorities" rows="2" placeholder="Vision-driven initiatives and market positioning" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-form-btn">
+                    <span class="btn-text">🎯 Generate Strategy Document</span>
+                    <div class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        Generating Strategy Document...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Guided Wizard Mode -->
+        <div class="input-section" id="guided-mode" style="display: none;">
+            <div class="wizard-container">
+                <div class="wizard-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="current-step">1</span> of <span id="total-steps">6</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Product Foundation -->
+                <div class="wizard-step active" data-step="1">
+                    <h3>🏗️ Product Foundation</h3>
+                    <p>Let's start with the basics about your product and company.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-company">What's your company name?</label>
+                            <input type="text" id="wizard-company" placeholder="Enter company name">
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-product">What's your product called?</label>
+                            <input type="text" id="wizard-product" placeholder="Enter product name">
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-overview">In one sentence, what does your product do?</label>
+                            <textarea id="wizard-overview" rows="2" placeholder="Briefly describe your product's main purpose"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Vision & Mission -->
+                <div class="wizard-step" data-step="2">
+                    <h3>🌟 Vision & Mission</h3>
+                    <p>Define where you want your product to go and why it matters.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-vision">Where do you see your product in 3 years?</label>
+                            <textarea id="wizard-vision" rows="3" placeholder="Describe your long-term vision for the product"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-mission">What's your company's mission?</label>
+                            <textarea id="wizard-mission" rows="2" placeholder="What drives your organization?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Market & Customers -->
+                <div class="wizard-step" data-step="3">
+                    <h3>👥 Market & Customers</h3>
+                    <p>Tell us about your market and the customers you serve.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-target-market">Who are your primary customers?</label>
+                            <textarea id="wizard-target-market" rows="2" placeholder="Describe your target customer segments"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-pain-points">What problems do they face?</label>
+                            <textarea id="wizard-pain-points" rows="3" placeholder="What key challenges does your product solve?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-value-prop">How does your product help them?</label>
+                            <textarea id="wizard-value-prop" rows="2" placeholder="What unique value do you provide?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Competition -->
+                <div class="wizard-step" data-step="4">
+                    <h3>🏆 Competition</h3>
+                    <p>Let's understand your competitive landscape.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-competitors">Who are your main competitors?</label>
+                            <textarea id="wizard-competitors" rows="2" placeholder="List your top 3-5 competitors"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-advantages">What makes you different/better?</label>
+                            <textarea id="wizard-advantages" rows="3" placeholder="What are your competitive advantages?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-threats">What competitive threats concern you?</label>
+                            <textarea id="wizard-threats" rows="2" placeholder="What challenges do you face from competitors?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Goals & Strategy -->
+                <div class="wizard-step" data-step="5">
+                    <h3>🎯 Goals & Strategy</h3>
+                    <p>Define your strategic goals and how you'll achieve them.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-goals">What are your top strategic goals?</label>
+                            <textarea id="wizard-goals" rows="3" placeholder="List your primary goals for the next 12-18 months"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-metrics">How will you measure success?</label>
+                            <textarea id="wizard-metrics" rows="2" placeholder="What key metrics will track your progress?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-initiatives">What key initiatives will drive these goals?</label>
+                            <textarea id="wizard-initiatives" rows="3" placeholder="Describe your main strategic initiatives"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Roadmap -->
+                <div class="wizard-step" data-step="6">
+                    <h3>🗺️ Roadmap</h3>
+                    <p>Plan your timeline and priorities.</p>
+                    
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="wizard-short-term">What are your immediate priorities (next 3-6 months)?</label>
+                            <textarea id="wizard-short-term" rows="2" placeholder="Short-term focus areas"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-medium-term">What about medium-term (6-18 months)?</label>
+                            <textarea id="wizard-medium-term" rows="2" placeholder="Medium-term strategic initiatives"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wizard-long-term">And long-term vision (18+ months)?</label>
+                            <textarea id="wizard-long-term" rows="2" placeholder="Long-term positioning and growth"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-navigation">
+                    <button type="button" class="nav-btn secondary" id="prev-btn" style="display: none;">← Previous</button>
+                    <button type="button" class="nav-btn" id="next-btn">Next →</button>
+                    <button type="button" class="generate-btn" id="generate-wizard-btn" style="display: none;">
+                        <span class="btn-text">🎯 Generate Strategy Document</span>
+                        <div class="btn-loading" style="display: none;">
+                            <div class="spinner"></div>
+                            Generating Strategy Document...
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section" id="strategy-output" style="display: none;">
+            <div class="output-header">
+                <h2>📄 Product Strategy Document</h2>
+                <div class="output-actions">
+                    <button class="action-btn" id="export-btn">📤 Export PDF</button>
+                    <button class="action-btn" id="share-btn">🔗 Share</button>
+                    <button class="action-btn secondary" id="new-strategy-btn">➕ New Strategy</button>
+                </div>
+            </div>
+            
+            <div class="strategy-document" id="strategy-document">
+                <!-- Generated strategy document will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="product-strategy-generator.js"></script>
+</body>
+</html>

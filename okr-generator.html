@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKR Generator - PM Toolkit Hub</title>
+    <link rel="stylesheet" href="okr-generator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="nav-actions">
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to Hub</a>
+            </div>
+            <h1>🎯 OKR Generator</h1>
+            <p>Create structured Objectives and Key Results aligned with business goals, with measurable outcomes and timelines.</p>
+        </div>
+
+        <!-- Input Mode Toggle -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="structured">📊 Structured OKRs</button>
+            <button class="mode-btn" data-mode="guided">🚀 Guided Setup</button>
+        </div>
+
+        <!-- Structured OKRs Mode -->
+        <div class="input-section" id="structured-mode">
+            <div class="form-container">
+                <!-- Organization Context -->
+                <div class="form-section">
+                    <h2>🏢 Organization Context</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-name">Company/Team Name *</label>
+                            <input type="text" id="company-name" placeholder="Your organization or team name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time-period">Time Period *</label>
+                            <select id="time-period" required>
+                                <option value="">Select Period</option>
+                                <option value="Q1">Q1 (Jan-Mar)</option>
+                                <option value="Q2">Q2 (Apr-Jun)</option>
+                                <option value="Q3">Q3 (Jul-Sep)</option>
+                                <option value="Q4">Q4 (Oct-Dec)</option>
+                                <option value="H1">H1 (Jan-Jun)</option>
+                                <option value="H2">H2 (Jul-Dec)</option>
+                                <option value="Annual">Annual</option>
+                                <option value="Custom">Custom Period</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="year">Year *</label>
+                            <input type="number" id="year" value="2025" min="2024" max="2030" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department/Function</label>
+                            <select id="department">
+                                <option value="">Select Department</option>
+                                <option value="Product">Product</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Customer Success">Customer Success</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Finance">Finance</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Cross-functional">Cross-functional</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="strategic-context">Strategic Context</label>
+                        <textarea id="strategic-context" rows="3" placeholder="Describe the broader strategic context, company goals, or initiatives these OKRs support" maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                </div>
+
+                <!-- Objective 1 -->
+                <div class="form-section objective-section">
+                    <h2>🎯 Objective 1</h2>
+                    <div class="form-group">
+                        <label for="objective-1">Objective Statement *</label>
+                        <textarea id="objective-1" rows="2" placeholder="Write a clear, inspirational objective (What you want to achieve)" required maxlength="200"></textarea>
+                        <div class="char-count">0/200</div>
+                        <div class="help-text">💡 Good objectives are qualitative, inspirational, and time-bound</div>
+                    </div>
+                    
+                    <!-- Key Results for Objective 1 -->
+                    <div class="key-results-section">
+                        <h3>📈 Key Results</h3>
+                        
+                        <div class="key-result-item">
+                            <label for="kr-1-1">Key Result 1.1 *</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-1-1" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" required maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-1-1-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-1-1-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-1-1-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-1-2">Key Result 1.2 *</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-1-2" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" required maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-1-2-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-1-2-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-1-2-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-1-3">Key Result 1.3</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-1-3" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-1-3-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-1-3-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-1-3-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Objective 2 -->
+                <div class="form-section objective-section">
+                    <h2>🎯 Objective 2</h2>
+                    <div class="form-group">
+                        <label for="objective-2">Objective Statement</label>
+                        <textarea id="objective-2" rows="2" placeholder="Write a clear, inspirational objective (What you want to achieve)" maxlength="200"></textarea>
+                        <div class="char-count">0/200</div>
+                    </div>
+                    
+                    <!-- Key Results for Objective 2 -->
+                    <div class="key-results-section">
+                        <h3>📈 Key Results</h3>
+                        
+                        <div class="key-result-item">
+                            <label for="kr-2-1">Key Result 2.1</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-2-1" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-2-1-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-2-1-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-2-1-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-2-2">Key Result 2.2</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-2-2" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-2-2-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-2-2-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-2-2-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-2-3">Key Result 2.3</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-2-3" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-2-3-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-2-3-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-2-3-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Objective 3 -->
+                <div class="form-section objective-section">
+                    <h2>🎯 Objective 3</h2>
+                    <div class="form-group">
+                        <label for="objective-3">Objective Statement</label>
+                        <textarea id="objective-3" rows="2" placeholder="Write a clear, inspirational objective (What you want to achieve)" maxlength="200"></textarea>
+                        <div class="char-count">0/200</div>
+                    </div>
+                    
+                    <!-- Key Results for Objective 3 -->
+                    <div class="key-results-section">
+                        <h3>📈 Key Results</h3>
+                        
+                        <div class="key-result-item">
+                            <label for="kr-3-1">Key Result 3.1</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-3-1" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-3-1-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-3-1-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-3-1-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-3-2">Key Result 3.2</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-3-2" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-3-2-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-3-2-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-3-2-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+
+                        <div class="key-result-item">
+                            <label for="kr-3-3">Key Result 3.3</label>
+                            <div class="kr-input-group">
+                                <textarea id="kr-3-3" rows="2" placeholder="Measurable outcome that indicates progress toward the objective" maxlength="150"></textarea>
+                                <div class="kr-metrics">
+                                    <input type="text" id="kr-3-3-baseline" placeholder="Baseline" class="metric-input">
+                                    <input type="text" id="kr-3-3-target" placeholder="Target" class="metric-input">
+                                    <select id="kr-3-3-unit" class="unit-select">
+                                        <option value="">Unit</option>
+                                        <option value="%">Percentage (%)</option>
+                                        <option value="$">Currency ($)</option>
+                                        <option value="#"># Count</option>
+                                        <option value="ratio">Ratio</option>
+                                        <option value="score">Score</option>
+                                        <option value="days">Days</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="char-count">0/150</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn">
+                    Generate OKRs
+                </button>
+            </div>
+        </div>
+
+        <!-- Guided Setup Mode -->
+        <div class="input-section" id="guided-mode" style="display: none;">
+            <div class="form-container">
+                <div class="guided-intro">
+                    <h3>🚀 Guided OKR Setup</h3>
+                    <p>Answer a few questions and we'll help you create effective OKRs.</p>
+                </div>
+
+                <div class="form-section">
+                    <h2>📋 Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guided-team-name">Team/Organization Name *</label>
+                            <input type="text" id="guided-team-name" placeholder="Your team or organization" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guided-period">Time Period *</label>
+                            <select id="guided-period" required>
+                                <option value="">Select Period</option>
+                                <option value="Q1 2025">Q1 2025</option>
+                                <option value="Q2 2025">Q2 2025</option>
+                                <option value="Q3 2025">Q3 2025</option>
+                                <option value="Q4 2025">Q4 2025</option>
+                                <option value="H1 2025">H1 2025</option>
+                                <option value="H2 2025">H2 2025</option>
+                                <option value="2025">2025 Annual</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guided-focus-area">What's your main focus area? *</label>
+                        <select id="guided-focus-area" required>
+                            <option value="">Select Focus Area</option>
+                            <option value="Growth">Growth & Revenue</option>
+                            <option value="Product">Product Development</option>
+                            <option value="Customer">Customer Experience</option>
+                            <option value="Operations">Operational Excellence</option>
+                            <option value="Team">Team Development</option>
+                            <option value="Innovation">Innovation & Technology</option>
+                            <option value="Market">Market Expansion</option>
+                            <option value="Quality">Quality & Performance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guided-challenge">What's your biggest challenge? *</label>
+                        <textarea id="guided-challenge" rows="3" placeholder="Describe the main challenge or opportunity you want to address" required maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guided-success">What does success look like? *</label>
+                        <textarea id="guided-success" rows="3" placeholder="Describe what success would look like at the end of this period" required maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guided-metrics">What metrics matter most?</label>
+                        <textarea id="guided-metrics" rows="2" placeholder="List the key metrics you want to improve (e.g., revenue, user growth, retention)" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guided-constraints">Any constraints or dependencies?</label>
+                        <textarea id="guided-constraints" rows="2" placeholder="Budget, timeline, resource, or other constraints to consider" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn">
+                    Generate Guided OKRs
+                </button>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section" id="output-section" style="display: none;">
+            <div class="output-header">
+                <h2>📊 Generated OKRs</h2>
+                <div class="output-actions">
+                    <button class="action-btn copy-btn">📋 Copy OKRs</button>
+                    <button class="action-btn download-btn">📥 Download</button>
+                    <button class="action-btn secondary new-okr-btn">➕ New OKRs</button>
+                </div>
+            </div>
+            
+            <div class="okr-document" id="okr-output">
+                <!-- Generated OKRs will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="okr-generator.js"></script>
+</body>
+</html>

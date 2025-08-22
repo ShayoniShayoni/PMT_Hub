@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD Generator - PM Toolkit</title>
+    <link rel="stylesheet" href="prd-generator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="nav-actions">
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to PM Toolkit Hub</a>
+            </div>
+            <h1>📋 PRD Generator</h1>
+            <p>Generate comprehensive Product Requirements Documents with objectives, success metrics, technical requirements, and user stories</p>
+        </div>
+
+        <!-- Input Mode Toggle -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="form">📝 Form Mode</button>
+            <button class="mode-btn" data-mode="prompt">💬 Prompt Mode</button>
+        </div>
+
+        <!-- Form Mode -->
+        <div class="input-section" id="form-mode">
+            <div class="form-container">
+                <!-- Product Overview -->
+                <div class="form-section">
+                    <h2>🎯 Product Overview</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" placeholder="e.g., Smart Fitness Tracker App" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-type">Product Type *</label>
+                            <select id="product-type" required>
+                                <option value="">Select Product Type</option>
+                                <option value="mobile-app">Mobile Application</option>
+                                <option value="web-app">Web Application</option>
+                                <option value="saas-platform">SaaS Platform</option>
+                                <option value="e-commerce">E-commerce Platform</option>
+                                <option value="api-service">API Service</option>
+                                <option value="hardware">Hardware Product</option>
+                                <option value="desktop-app">Desktop Application</option>
+                                <option value="iot-device">IoT Device</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Product Description *</label>
+                        <textarea id="product-description" rows="3" placeholder="Brief description of what the product does and its core value proposition" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Business Context -->
+                <div class="form-section">
+                    <h2>💼 Business Context</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target-market">Target Market</label>
+                            <input type="text" id="target-market" placeholder="e.g., Health-conscious millennials, Small businesses">
+                        </div>
+                        <div class="form-group">
+                            <label for="business-model">Business Model</label>
+                            <select id="business-model">
+                                <option value="">Select Business Model</option>
+                                <option value="freemium">Freemium</option>
+                                <option value="subscription">Subscription</option>
+                                <option value="one-time">One-time Purchase</option>
+                                <option value="marketplace">Marketplace</option>
+                                <option value="advertising">Advertising</option>
+                                <option value="enterprise">Enterprise License</option>
+                                <option value="transaction">Transaction-based</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="market-problem">Problem Statement</label>
+                        <textarea id="market-problem" rows="3" placeholder="What problem does this product solve? What pain points are you addressing?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Objectives & Goals -->
+                <div class="form-section">
+                    <h2>🎯 Objectives & Goals</h2>
+                    <div class="form-group">
+                        <label for="primary-objectives">Primary Objectives</label>
+                        <textarea id="primary-objectives" rows="3" placeholder="What are the main goals this product aims to achieve?"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="success-metrics">Success Metrics</label>
+                            <textarea id="success-metrics" rows="2" placeholder="e.g., 50% user retention after 30 days, 10k monthly active users"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeline">Timeline</label>
+                            <input type="text" id="timeline" placeholder="e.g., Q2 2024, 6 months, MVP in 3 months">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Stories & Features -->
+                <div class="form-section">
+                    <h2>👥 User Stories & Features</h2>
+                    <div class="form-group">
+                        <label for="target-users">Target Users</label>
+                        <input type="text" id="target-users" placeholder="e.g., Fitness enthusiasts, Personal trainers, Gym owners">
+                    </div>
+                    <div class="form-group">
+                        <label for="core-features">Core Features</label>
+                        <div class="features-grid">
+                            <label class="feature-item">
+                                <input type="checkbox" value="user-authentication">
+                                <span>User Authentication</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="dashboard">
+                                <span>Dashboard</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="search-filter">
+                                <span>Search & Filter</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="notifications">
+                                <span>Notifications</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="analytics">
+                                <span>Analytics</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="social-features">
+                                <span>Social Features</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="payment-integration">
+                                <span>Payment Integration</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" value="api-integration">
+                                <span>API Integration</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-stories">Additional User Stories</label>
+                        <textarea id="user-stories" rows="3" placeholder="Describe specific user stories or scenarios (e.g., As a fitness enthusiast, I want to track my workouts so that I can monitor my progress)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Technical Requirements -->
+                <div class="form-section">
+                    <h2>⚙️ Technical Requirements</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="platform">Platform</label>
+                            <select id="platform">
+                                <option value="">Select Platform</option>
+                                <option value="ios-android">iOS & Android</option>
+                                <option value="web-responsive">Web (Responsive)</option>
+                                <option value="cross-platform">Cross-platform</option>
+                                <option value="progressive-web">Progressive Web App</option>
+                                <option value="desktop">Desktop Application</option>
+                                <option value="cloud-based">Cloud-based</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tech-stack">Preferred Tech Stack</label>
+                            <input type="text" id="tech-stack" placeholder="e.g., React Native, Node.js, MongoDB">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="performance-req">Performance Requirements</label>
+                            <textarea id="performance-req" rows="2" placeholder="e.g., Load time < 2 seconds, Support 10k concurrent users"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="security-req">Security Requirements</label>
+                            <textarea id="security-req" rows="2" placeholder="e.g., GDPR compliance, End-to-end encryption, OAuth integration"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Constraints & Dependencies -->
+                <div class="form-section">
+                    <h2>⚠️ Constraints & Dependencies</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget-constraints">Budget Constraints</label>
+                            <input type="text" id="budget-constraints" placeholder="e.g., $100k development budget, Limited resources">
+                        </div>
+                        <div class="form-group">
+                            <label for="technical-constraints">Technical Constraints</label>
+                            <input type="text" id="technical-constraints" placeholder="e.g., Must integrate with legacy systems, Limited API rate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dependencies">Dependencies</label>
+                        <textarea id="dependencies" rows="2" placeholder="External dependencies, third-party integrations, team dependencies"></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-form-btn">
+                    <span class="btn-text">📋 Generate PRD</span>
+                    <div class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        Generating PRD...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Prompt Mode -->
+        <div class="input-section" id="prompt-mode" style="display: none;">
+            <div class="prompt-container">
+                <div class="form-section">
+                    <h2>💬 Describe Your Product</h2>
+                    <div class="form-group">
+                        <label for="product-prompt">Product Description</label>
+                        <textarea id="product-prompt" rows="8" placeholder="Describe your product idea in detail. Include what it does, who it's for, key features, technical requirements, business goals, and any constraints. The more detail you provide, the better the PRD will be.
+
+Example: 'I want to build a fitness tracking mobile app for millennials that helps them track workouts, set goals, and connect with friends. It should have social features, integrate with wearable devices, use gamification to increase engagement, and have a freemium business model. The app needs to support 10k+ users and be built with React Native.'"></textarea>
+                        <div class="char-count">
+                            <span id="prompt-char-count">0</span>/2000
+                        </div>
+                    </div>
+                    
+                    <!-- Focus Areas -->
+                    <div class="form-group">
+                        <label>Focus Areas (Optional)</label>
+                        <div class="focus-grid">
+                            <label class="focus-item">
+                                <input type="checkbox" value="technical-depth">
+                                <span>Technical Details</span>
+                            </label>
+                            <label class="focus-item">
+                                <input type="checkbox" value="user-stories">
+                                <span>User Stories</span>
+                            </label>
+                            <label class="focus-item">
+                                <input type="checkbox" value="business-metrics">
+                                <span>Business Metrics</span>
+                            </label>
+                            <label class="focus-item">
+                                <input type="checkbox" value="market-analysis">
+                                <span>Market Analysis</span>
+                            </label>
+                            <label class="focus-item">
+                                <input type="checkbox" value="risk-assessment">
+                                <span>Risk Assessment</span>
+                            </label>
+                            <label class="focus-item">
+                                <input type="checkbox" value="implementation-plan">
+                                <span>Implementation Plan</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Example Prompts -->
+                    <div class="examples-section">
+                        <h3>💡 Example Prompts</h3>
+                        <div class="examples-grid">
+                            <div class="example-card" data-example="fitness">
+                                <h4>💪 Fitness App</h4>
+                                <p>Comprehensive fitness tracking with social features and gamification</p>
+                            </div>
+                            <div class="example-card" data-example="ecommerce">
+                                <h4>🛒 E-commerce Platform</h4>
+                                <p>Multi-vendor marketplace with AI recommendations and secure payments</p>
+                            </div>
+                            <div class="example-card" data-example="fintech">
+                                <h4>💳 FinTech Solution</h4>
+                                <p>Digital banking app with expense tracking and investment features</p>
+                            </div>
+                            <div class="example-card" data-example="productivity">
+                                <h4>⚡ Productivity Tool</h4>
+                                <p>Team collaboration platform with project management and automation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-prompt-btn">
+                    <span class="btn-text">📋 Generate PRD from Prompt</span>
+                    <div class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        Analyzing prompt and generating PRD...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Generated PRD Output -->
+        <div class="output-section" id="prd-output" style="display: none;">
+            <div class="output-header">
+                <h2>📋 Generated Product Requirements Document</h2>
+                <div class="output-actions">
+                    <button class="action-btn" id="export-btn">📤 Export PRD</button>
+                    <button class="action-btn" id="share-btn">🔗 Share</button>
+                    <button class="action-btn secondary" id="new-prd-btn">➕ New PRD</button>
+                </div>
+            </div>
+
+            <div class="prd-document" id="prd-document">
+                <!-- Generated PRD content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="prd-generator.js"></script>
+</body>
+</html>

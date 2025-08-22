@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Analysis Generator - PM Toolkit</title>
+    <link rel="stylesheet" href="competitive-analysis.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="window.location.href='pm-toolkit-hub.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Hub
+                </button>
+                <div class="header-title">
+                    <h1><i class="fas fa-chart-line"></i> Competitive Analysis Generator</h1>
+                    <p>Analyze competitors and identify market opportunities</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="comprehensive">
+                <i class="fas fa-microscope"></i>
+                <span>Deep Analysis</span>
+                <small>Comprehensive competitive research</small>
+            </button>
+            <button class="mode-btn" data-mode="quick">
+                <i class="fas fa-bolt"></i>
+                <span>Quick Compare</span>
+                <small>Fast competitor comparison</small>
+            </button>
+        </div>
+
+        <!-- Comprehensive Mode -->
+        <div id="comprehensive-mode" class="input-section">
+            <form id="comprehensive-form">
+                <!-- Market Context -->
+                <div class="form-section">
+                    <h3><i class="fas fa-globe"></i> Market Context</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="market-segment">Market Segment</label>
+                            <input type="text" id="market-segment" placeholder="e.g., SaaS Project Management Tools">
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="target-audience">Target Audience</label>
+                            <input type="text" id="target-audience" placeholder="e.g., Small to medium businesses">
+                            <div class="char-count">0 characters</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="market-description">Market Description</label>
+                        <textarea id="market-description" rows="3" placeholder="Describe the market landscape, trends, and key dynamics..."></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                </div>
+
+                <!-- Your Product -->
+                <div class="form-section">
+                    <h3><i class="fas fa-rocket"></i> Your Product</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="your-product-name">Product Name</label>
+                            <input type="text" id="your-product-name" placeholder="Your product name">
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="your-product-stage">Product Stage</label>
+                            <select id="your-product-stage">
+                                <option value="">Select stage</option>
+                                <option value="concept">Concept/Idea</option>
+                                <option value="development">In Development</option>
+                                <option value="beta">Beta/Testing</option>
+                                <option value="launched">Recently Launched</option>
+                                <option value="established">Established</option>
+                                <option value="mature">Mature</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="your-value-proposition">Your Value Proposition</label>
+                        <textarea id="your-value-proposition" rows="3" placeholder="What unique value does your product provide? What problems does it solve?"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="your-key-features">Key Features</label>
+                        <textarea id="your-key-features" rows="3" placeholder="List your main features and capabilities (one per line or comma-separated)"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                </div>
+
+                <!-- Competitors -->
+                <div class="form-section">
+                    <h3><i class="fas fa-users"></i> Competitors Analysis</h3>
+                    
+                    <!-- Competitor 1 -->
+                    <div class="competitor-section">
+                        <h4>Competitor 1</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-1-name">Company Name</label>
+                                <input type="text" id="competitor-1-name" placeholder="Competitor company name">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-1-type">Competitor Type</label>
+                                <select id="competitor-1-type">
+                                    <option value="">Select type</option>
+                                    <option value="direct">Direct Competitor</option>
+                                    <option value="indirect">Indirect Competitor</option>
+                                    <option value="substitute">Substitute Product</option>
+                                    <option value="potential">Potential Competitor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-1-strengths">Strengths</label>
+                            <textarea id="competitor-1-strengths" rows="2" placeholder="What are their key strengths and advantages?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-1-weaknesses">Weaknesses</label>
+                            <textarea id="competitor-1-weaknesses" rows="2" placeholder="What are their weaknesses or gaps?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-1-pricing">Pricing Model</label>
+                                <input type="text" id="competitor-1-pricing" placeholder="e.g., $29/month, Freemium, Enterprise">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-1-market-share">Market Position</label>
+                                <select id="competitor-1-market-share">
+                                    <option value="">Select position</option>
+                                    <option value="leader">Market Leader</option>
+                                    <option value="challenger">Strong Challenger</option>
+                                    <option value="follower">Market Follower</option>
+                                    <option value="niche">Niche Player</option>
+                                    <option value="startup">Emerging Startup</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Competitor 2 -->
+                    <div class="competitor-section">
+                        <h4>Competitor 2</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-2-name">Company Name</label>
+                                <input type="text" id="competitor-2-name" placeholder="Competitor company name">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-2-type">Competitor Type</label>
+                                <select id="competitor-2-type">
+                                    <option value="">Select type</option>
+                                    <option value="direct">Direct Competitor</option>
+                                    <option value="indirect">Indirect Competitor</option>
+                                    <option value="substitute">Substitute Product</option>
+                                    <option value="potential">Potential Competitor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-2-strengths">Strengths</label>
+                            <textarea id="competitor-2-strengths" rows="2" placeholder="What are their key strengths and advantages?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-2-weaknesses">Weaknesses</label>
+                            <textarea id="competitor-2-weaknesses" rows="2" placeholder="What are their weaknesses or gaps?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-2-pricing">Pricing Model</label>
+                                <input type="text" id="competitor-2-pricing" placeholder="e.g., $29/month, Freemium, Enterprise">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-2-market-share">Market Position</label>
+                                <select id="competitor-2-market-share">
+                                    <option value="">Select position</option>
+                                    <option value="leader">Market Leader</option>
+                                    <option value="challenger">Strong Challenger</option>
+                                    <option value="follower">Market Follower</option>
+                                    <option value="niche">Niche Player</option>
+                                    <option value="startup">Emerging Startup</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Competitor 3 -->
+                    <div class="competitor-section">
+                        <h4>Competitor 3</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-3-name">Company Name</label>
+                                <input type="text" id="competitor-3-name" placeholder="Competitor company name">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-3-type">Competitor Type</label>
+                                <select id="competitor-3-type">
+                                    <option value="">Select type</option>
+                                    <option value="direct">Direct Competitor</option>
+                                    <option value="indirect">Indirect Competitor</option>
+                                    <option value="substitute">Substitute Product</option>
+                                    <option value="potential">Potential Competitor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-3-strengths">Strengths</label>
+                            <textarea id="competitor-3-strengths" rows="2" placeholder="What are their key strengths and advantages?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-3-weaknesses">Weaknesses</label>
+                            <textarea id="competitor-3-weaknesses" rows="2" placeholder="What are their weaknesses or gaps?"></textarea>
+                            <div class="char-count">0 characters</div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="competitor-3-pricing">Pricing Model</label>
+                                <input type="text" id="competitor-3-pricing" placeholder="e.g., $29/month, Freemium, Enterprise">
+                                <div class="char-count">0 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="competitor-3-market-share">Market Position</label>
+                                <select id="competitor-3-market-share">
+                                    <option value="">Select position</option>
+                                    <option value="leader">Market Leader</option>
+                                    <option value="challenger">Strong Challenger</option>
+                                    <option value="follower">Market Follower</option>
+                                    <option value="niche">Niche Player</option>
+                                    <option value="startup">Emerging Startup</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Focus -->
+                <div class="form-section">
+                    <h3><i class="fas fa-bullseye"></i> Analysis Focus</h3>
+                    <div class="form-group">
+                        <label for="analysis-goals">Analysis Goals</label>
+                        <textarea id="analysis-goals" rows="3" placeholder="What specific insights are you looking for? What decisions will this analysis support?"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="key-factors">Key Comparison Factors</label>
+                        <textarea id="key-factors" rows="3" placeholder="What factors are most important? (e.g., features, pricing, user experience, market reach, technology)"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="time-horizon">Time Horizon</label>
+                            <select id="time-horizon">
+                                <option value="">Select timeframe</option>
+                                <option value="current">Current State</option>
+                                <option value="6months">Next 6 Months</option>
+                                <option value="1year">Next Year</option>
+                                <option value="2years">Next 2 Years</option>
+                                <option value="longterm">Long-term (3+ years)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="analysis-type">Analysis Type</label>
+                            <select id="analysis-type">
+                                <option value="">Select type</option>
+                                <option value="feature">Feature Comparison</option>
+                                <option value="positioning">Market Positioning</option>
+                                <option value="pricing">Pricing Analysis</option>
+                                <option value="swot">SWOT Analysis</option>
+                                <option value="comprehensive">Comprehensive Analysis</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <i class="fas fa-chart-line"></i>
+                    Generate Deep Analysis
+                </button>
+            </form>
+        </div>
+
+        <!-- Quick Mode -->
+        <div id="quick-mode" class="input-section" style="display: none;">
+            <form id="quick-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-tachometer-alt"></i> Quick Competitor Comparison</h3>
+                    
+                    <div class="form-group">
+                        <label for="quick-market">Market/Industry</label>
+                        <input type="text" id="quick-market" placeholder="e.g., Project Management Software">
+                        <div class="char-count">0 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-your-product">Your Product</label>
+                        <input type="text" id="quick-your-product" placeholder="Your product name and key differentiator">
+                        <div class="char-count">0 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-competitors">Competitors</label>
+                        <textarea id="quick-competitors" rows="4" placeholder="List your main competitors (one per line):&#10;Company 1 - Brief description&#10;Company 2 - Brief description&#10;Company 3 - Brief description"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-focus">Comparison Focus</label>
+                        <select id="quick-focus">
+                            <option value="">What to compare?</option>
+                            <option value="features">Feature Comparison</option>
+                            <option value="pricing">Pricing Models</option>
+                            <option value="market-position">Market Position</option>
+                            <option value="strengths-weaknesses">Strengths & Weaknesses</option>
+                            <option value="opportunities">Market Opportunities</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-goal">Analysis Goal</label>
+                        <textarea id="quick-goal" rows="2" placeholder="What decision are you trying to make? What insights do you need?"></textarea>
+                        <div class="char-count">0 characters</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <i class="fas fa-bolt"></i>
+                    Generate Quick Comparison
+                </button>
+            </form>
+        </div>
+
+        <!-- Output Section -->
+        <div id="output-section" class="output-section" style="display: none;">
+            <div class="output-header">
+                <h2><i class="fas fa-chart-bar"></i> Competitive Analysis</h2>
+                <div class="output-actions">
+                    <button class="action-btn copy-btn">
+                        <i class="fas fa-copy"></i>
+                        Copy Analysis
+                    </button>
+                    <button class="action-btn download-btn">
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                    <button class="action-btn export-html-btn">
+                        <i class="fas fa-file-code"></i>
+                        Export HTML
+                    </button>
+                    <button class="action-btn new-analysis-btn">
+                        <i class="fas fa-plus"></i>
+                        New Analysis
+                    </button>
+                </div>
+            </div>
+            
+            <div class="analysis-document" id="analysis-output">
+                <!-- Generated analysis will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="competitive-analysis.js"></script>
+</body>
+</html>

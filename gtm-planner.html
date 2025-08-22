@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTM Planner - PM Toolkit</title>
+    <link rel="stylesheet" href="gtm-planner.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="nav-actions">
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to PM Toolkit Hub</a>
+            </div>
+            <h1>🚀 GTM Planner</h1>
+            <p>Create strategic go-to-market plans including target segments, positioning, pricing strategy, and launch timeline</p>
+        </div>
+
+        <!-- Input Mode Toggle -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="comprehensive">📋 Comprehensive Plan</button>
+            <button class="mode-btn" data-mode="quick">⚡ Quick Launch</button>
+        </div>
+
+        <!-- Comprehensive Mode -->
+        <div class="input-section" id="comprehensive-mode">
+            <div class="form-container">
+                <!-- Product & Market Overview -->
+                <div class="form-section">
+                    <h2>🎯 Product & Market Overview</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" placeholder="e.g., CloudFlow Analytics" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="launch-type">Launch Type *</label>
+                            <select id="launch-type" required>
+                                <option value="">Select Launch Type</option>
+                                <option value="new-product">New Product Launch</option>
+                                <option value="feature-launch">Feature Launch</option>
+                                <option value="market-expansion">Market Expansion</option>
+                                <option value="rebrand">Rebrand/Reposition</option>
+                                <option value="acquisition">Post-Acquisition Integration</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="industry-vertical">Industry Vertical</label>
+                            <select id="industry-vertical">
+                                <option value="">Select Industry</option>
+                                <option value="technology">Technology</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="finance">Financial Services</option>
+                                <option value="retail">Retail & E-commerce</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="education">Education</option>
+                                <option value="real-estate">Real Estate</option>
+                                <option value="media">Media & Entertainment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="business-model">Business Model</label>
+                            <select id="business-model">
+                                <option value="">Select Model</option>
+                                <option value="saas">SaaS/Subscription</option>
+                                <option value="marketplace">Marketplace</option>
+                                <option value="freemium">Freemium</option>
+                                <option value="enterprise">Enterprise Sales</option>
+                                <option value="consumer">Direct Consumer</option>
+                                <option value="b2b">B2B Services</option>
+                                <option value="hybrid">Hybrid Model</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Product Description *</label>
+                        <textarea id="product-description" rows="3" placeholder="Brief description of your product, its core functionality, and unique value proposition" required maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="market-problem">Market Problem *</label>
+                        <textarea id="market-problem" rows="3" placeholder="What specific problem does your product solve? What pain points are you addressing?" required maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                </div>
+
+                <!-- Target Market & Segmentation -->
+                <div class="form-section">
+                    <h2>👥 Target Market & Segmentation</h2>
+                    <div class="form-group">
+                        <label for="primary-segment">Primary Target Segment *</label>
+                        <textarea id="primary-segment" rows="2" placeholder="Define your primary customer segment (demographics, firmographics, psychographics)" required maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="secondary-segments">Secondary Target Segments</label>
+                        <textarea id="secondary-segments" rows="2" placeholder="Additional customer segments you plan to target" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="market-size">Total Addressable Market (TAM)</label>
+                            <input type="text" id="market-size" placeholder="e.g., $5B global market">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceable-market">Serviceable Market (SAM)</label>
+                            <input type="text" id="serviceable-market" placeholder="e.g., $500M addressable segment">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-personas">Key Customer Personas</label>
+                        <textarea id="customer-personas" rows="3" placeholder="Describe 2-3 key customer personas, their roles, goals, and decision-making process" maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Geographic Focus</label>
+                        <div class="geographic-grid">
+                            <div class="geo-item">
+                                <input type="checkbox" id="north-america" value="north-america">
+                                <span>North America</span>
+                            </div>
+                            <div class="geo-item">
+                                <input type="checkbox" id="europe" value="europe">
+                                <span>Europe</span>
+                            </div>
+                            <div class="geo-item">
+                                <input type="checkbox" id="asia-pacific" value="asia-pacific">
+                                <span>Asia Pacific</span>
+                            </div>
+                            <div class="geo-item">
+                                <input type="checkbox" id="latin-america" value="latin-america">
+                                <span>Latin America</span>
+                            </div>
+                            <div class="geo-item">
+                                <input type="checkbox" id="middle-east" value="middle-east">
+                                <span>Middle East</span>
+                            </div>
+                            <div class="geo-item">
+                                <input type="checkbox" id="africa" value="africa">
+                                <span>Africa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Positioning & Messaging -->
+                <div class="form-section">
+                    <h2>💬 Positioning & Messaging</h2>
+                    <div class="form-group">
+                        <label for="value-proposition">Value Proposition *</label>
+                        <textarea id="value-proposition" rows="2" placeholder="Clear, compelling statement of the unique value you provide" required maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="key-benefits">Key Benefits</label>
+                            <textarea id="key-benefits" rows="3" placeholder="Top 3-5 benefits customers get from your product" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="differentiators">Key Differentiators</label>
+                            <textarea id="differentiators" rows="3" placeholder="What makes you uniquely different from competitors?" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="brand-messaging">Core Brand Messaging</label>
+                        <textarea id="brand-messaging" rows="2" placeholder="Key messages that will resonate with your target audience" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Positioning Strategy</label>
+                        <div class="positioning-strategy-grid">
+                            <div class="strategy-item">
+                                <input type="radio" id="category-creator" name="positioning-strategy" value="category-creator">
+                                <label for="category-creator">Category Creator</label>
+                            </div>
+                            <div class="strategy-item">
+                                <input type="radio" id="market-leader" name="positioning-strategy" value="market-leader">
+                                <label for="market-leader">Market Leader</label>
+                            </div>
+                            <div class="strategy-item">
+                                <input type="radio" id="challenger" name="positioning-strategy" value="challenger">
+                                <label for="challenger">Market Challenger</label>
+                            </div>
+                            <div class="strategy-item">
+                                <input type="radio" id="niche-specialist" name="positioning-strategy" value="niche-specialist">
+                                <label for="niche-specialist">Niche Specialist</label>
+                            </div>
+                            <div class="strategy-item">
+                                <input type="radio" id="cost-leader" name="positioning-strategy" value="cost-leader">
+                                <label for="cost-leader">Cost Leader</label>
+                            </div>
+                            <div class="strategy-item">
+                                <input type="radio" id="premium-brand" name="positioning-strategy" value="premium-brand">
+                                <label for="premium-brand">Premium Brand</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitive Analysis -->
+                <div class="form-section">
+                    <h2>🏆 Competitive Analysis</h2>
+                    <div class="form-group">
+                        <label for="direct-competitors">Direct Competitors</label>
+                        <textarea id="direct-competitors" rows="2" placeholder="List 3-5 direct competitors" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="indirect-competitors">Indirect Competitors</label>
+                        <textarea id="indirect-competitors" rows="2" placeholder="Alternative solutions customers might consider" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="competitive-advantages">Competitive Advantages</label>
+                            <textarea id="competitive-advantages" rows="3" placeholder="How do you beat the competition?" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitive-weaknesses">Potential Weaknesses</label>
+                            <textarea id="competitive-weaknesses" rows="3" placeholder="Where might competitors have an advantage?" maxlength="400"></textarea>
+                            <div class="char-count">0/400</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Strategy -->
+                <div class="form-section">
+                    <h2>💰 Pricing Strategy</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pricing-model">Pricing Model *</label>
+                            <select id="pricing-model" required>
+                                <option value="">Select Pricing Model</option>
+                                <option value="subscription">Subscription/Recurring</option>
+                                <option value="usage-based">Usage-Based</option>
+                                <option value="freemium">Freemium</option>
+                                <option value="one-time">One-Time Purchase</option>
+                                <option value="tiered">Tiered Pricing</option>
+                                <option value="enterprise">Enterprise/Custom</option>
+                                <option value="marketplace">Marketplace Commission</option>
+                                <option value="hybrid">Hybrid Model</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="price-point">Starting Price Point</label>
+                            <input type="text" id="price-point" placeholder="e.g., $99/month, $1,000 one-time">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pricing-tiers">Pricing Tiers</label>
+                        <textarea id="pricing-tiers" rows="3" placeholder="Describe your pricing tiers and what's included in each" maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pricing-rationale">Pricing Rationale</label>
+                            <textarea id="pricing-rationale" rows="2" placeholder="Why did you choose this pricing strategy?" maxlength="300"></textarea>
+                            <div class="char-count">0/300</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="competitor-pricing">Competitive Pricing Analysis</label>
+                            <textarea id="competitor-pricing" rows="2" placeholder="How does your pricing compare to competitors?" maxlength="300"></textarea>
+                            <div class="char-count">0/300</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pricing Strategy Considerations</label>
+                        <div class="pricing-considerations-grid">
+                            <div class="consideration-item">
+                                <input type="checkbox" id="penetration-pricing" value="penetration-pricing">
+                                <span>Penetration Pricing</span>
+                            </div>
+                            <div class="consideration-item">
+                                <input type="checkbox" id="premium-pricing" value="premium-pricing">
+                                <span>Premium Pricing</span>
+                            </div>
+                            <div class="consideration-item">
+                                <input type="checkbox" id="value-based" value="value-based">
+                                <span>Value-Based Pricing</span>
+                            </div>
+                            <div class="consideration-item">
+                                <input type="checkbox" id="competitive-parity" value="competitive-parity">
+                                <span>Competitive Parity</span>
+                            </div>
+                            <div class="consideration-item">
+                                <input type="checkbox" id="dynamic-pricing" value="dynamic-pricing">
+                                <span>Dynamic Pricing</span>
+                            </div>
+                            <div class="consideration-item">
+                                <input type="checkbox" id="bundle-pricing" value="bundle-pricing">
+                                <span>Bundle Pricing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Go-to-Market Channels -->
+                <div class="form-section">
+                    <h2>📢 Go-to-Market Channels</h2>
+                    <div class="form-group">
+                        <label>Primary Sales Channels</label>
+                        <div class="channels-grid">
+                            <div class="channel-item">
+                                <input type="checkbox" id="direct-sales" value="direct-sales">
+                                <span>Direct Sales Team</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="inside-sales" value="inside-sales">
+                                <span>Inside Sales/SDR</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="self-service" value="self-service">
+                                <span>Self-Service/Online</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="channel-partners" value="channel-partners">
+                                <span>Channel Partners</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="resellers" value="resellers">
+                                <span>Resellers/Distributors</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="marketplace" value="marketplace">
+                                <span>App Marketplaces</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Marketing Channels</label>
+                        <div class="marketing-channels-grid">
+                            <div class="channel-item">
+                                <input type="checkbox" id="content-marketing" value="content-marketing">
+                                <span>Content Marketing</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="paid-advertising" value="paid-advertising">
+                                <span>Paid Advertising</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="social-media" value="social-media">
+                                <span>Social Media</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="email-marketing" value="email-marketing">
+                                <span>Email Marketing</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="seo-sem" value="seo-sem">
+                                <span>SEO/SEM</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="events-webinars" value="events-webinars">
+                                <span>Events/Webinars</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="pr-media" value="pr-media">
+                                <span>PR/Media Relations</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="influencer" value="influencer">
+                                <span>Influencer Marketing</span>
+                            </div>
+                            <div class="channel-item">
+                                <input type="checkbox" id="referral" value="referral">
+                                <span>Referral Program</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="channel-strategy">Channel Strategy</label>
+                        <textarea id="channel-strategy" rows="3" placeholder="How will you leverage these channels? What's your channel priority and resource allocation?" maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                </div>
+
+                <!-- Launch Timeline & Milestones -->
+                <div class="form-section">
+                    <h2>📅 Launch Timeline & Milestones</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="launch-date">Target Launch Date</label>
+                            <input type="date" id="launch-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="launch-phase">Launch Phase</label>
+                            <select id="launch-phase">
+                                <option value="">Select Phase</option>
+                                <option value="beta">Beta Launch</option>
+                                <option value="soft-launch">Soft Launch</option>
+                                <option value="full-launch">Full Market Launch</option>
+                                <option value="global-launch">Global Launch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pre-launch-activities">Pre-Launch Activities (30-90 days before)</label>
+                        <textarea id="pre-launch-activities" rows="3" placeholder="What needs to be completed before launch? (product development, marketing prep, sales training, etc.)" maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="launch-activities">Launch Week Activities</label>
+                        <textarea id="launch-activities" rows="2" placeholder="Key activities during launch week" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-launch-activities">Post-Launch Activities (30-90 days after)</label>
+                        <textarea id="post-launch-activities" rows="3" placeholder="How will you sustain momentum and iterate?" maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                </div>
+
+                <!-- Success Metrics & KPIs -->
+                <div class="form-section">
+                    <h2>📊 Success Metrics & KPIs</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primary-kpi">Primary Success Metric</label>
+                            <input type="text" id="primary-kpi" placeholder="e.g., 1000 paying customers in 90 days">
+                        </div>
+                        <div class="form-group">
+                            <label for="revenue-target">Revenue Target</label>
+                            <input type="text" id="revenue-target" placeholder="e.g., $500K ARR in Year 1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="key-metrics">Key Performance Indicators</label>
+                        <textarea id="key-metrics" rows="3" placeholder="List 5-7 key metrics you'll track (acquisition, activation, retention, revenue, etc.)" maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="measurement-plan">Measurement & Analytics Plan</label>
+                        <textarea id="measurement-plan" rows="2" placeholder="How will you track these metrics? What tools and processes will you use?" maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-comprehensive-btn">
+                    <span class="btn-text">🚀 Generate GTM Plan</span>
+                    <div class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        Generating GTM Plan...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Launch Mode -->
+        <div class="input-section" id="quick-mode" style="display: none;">
+            <div class="form-container">
+                <div class="quick-intro">
+                    <h3>⚡ Quick Launch Plan</h3>
+                    <p>Get a streamlined GTM plan with essential components for faster launches.</p>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="quick-product-overview">Product Overview *</label>
+                        <textarea id="quick-product-overview" rows="3" placeholder="Brief description of your product, what it does, and its main benefits" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-target-audience">Target Audience *</label>
+                        <textarea id="quick-target-audience" rows="2" placeholder="Describe your ideal customer and target market" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-launch-goals">Launch Goals *</label>
+                        <textarea id="quick-launch-goals" rows="2" placeholder="What do you want to achieve with this launch?" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-timeline">Timeline *</label>
+                        <textarea id="quick-timeline" rows="2" placeholder="When do you plan to launch and key milestones?" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quick-budget">Budget</label>
+                            <input type="text" id="quick-budget" placeholder="e.g., $50k marketing budget">
+                        </div>
+                        <div class="form-group">
+                            <label for="quick-channels">Channels</label>
+                            <input type="text" id="quick-channels" placeholder="e.g., Social media, email, partnerships">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-messaging">Key Messaging</label>
+                        <textarea id="quick-messaging" rows="2" placeholder="Your main value proposition and key messages"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-success-metrics">Success Metrics</label>
+                        <textarea id="quick-success-metrics" rows="2" placeholder="How will you measure success? (e.g., customers, revenue, signups)"></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-quick-btn">
+                    <span class="btn-text">⚡ Generate Quick GTM Plan</span>
+                    <div class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        Generating Quick Plan...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section" id="output-section" style="display: none;">
+            <div class="output-header">
+                <h2>📄 Go-to-Market Plan</h2>
+                <div class="output-actions">
+                    <button class="action-btn copy-btn">📋 Copy Plan</button>
+                    <button class="action-btn download-btn">📥 Download</button>
+                    <button class="action-btn secondary new-plan-btn">➕ New Plan</button>
+                </div>
+            </div>
+            
+            <div class="gtm-document" id="gtm-output">
+                <!-- Generated GTM plan will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="gtm-planner.js"></script>
+</body>
+</html>

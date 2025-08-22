@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Security Assessment - PM Toolkit</title>
+    <link rel="stylesheet" href="product-security-assessment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="window.location.href='pm-toolkit-hub.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Hub
+                </button>
+                <div class="header-title">
+                    <h1><i class="fas fa-shield-alt"></i> Product Security Assessment</h1>
+                    <p>Comprehensive security evaluation and risk assessment framework</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Assessment Type Selector -->
+        <div class="assessment-type-selector">
+            <button class="type-btn active" data-type="comprehensive">
+                <i class="fas fa-microscope"></i>
+                <span>Full Assessment</span>
+                <small>Complete security evaluation framework</small>
+            </button>
+            <button class="type-btn" data-type="quick">
+                <i class="fas fa-search"></i>
+                <span>Security Scan</span>
+                <small>Quick security check and validation</small>
+            </button>
+            <button class="type-btn" data-type="compliance">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Compliance Review</span>
+                <small>Regulatory and standards compliance</small>
+            </button>
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-info-section">
+            <h3><i class="fas fa-info-circle"></i> Product Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label for="product-type">Product Type</label>
+                    <select id="product-type">
+                        <option value="">Select product type</option>
+                        <option value="web-app">Web Application</option>
+                        <option value="mobile-app">Mobile Application</option>
+                        <option value="api">API/Web Service</option>
+                        <option value="desktop">Desktop Application</option>
+                        <option value="iot">IoT Device</option>
+                        <option value="saas">SaaS Platform</option>
+                        <option value="ecommerce">E-commerce Platform</option>
+                        <option value="fintech">Financial Technology</option>
+                        <option value="healthcare">Healthcare System</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deployment-env">Deployment Environment</label>
+                    <select id="deployment-env">
+                        <option value="">Select environment</option>
+                        <option value="cloud">Cloud (AWS, Azure, GCP)</option>
+                        <option value="on-premise">On-Premise</option>
+                        <option value="hybrid">Hybrid Cloud</option>
+                        <option value="edge">Edge Computing</option>
+                        <option value="mobile-store">Mobile App Store</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-base">User Base Size</label>
+                    <select id="user-base">
+                        <option value="">Select user base</option>
+                        <option value="small">Small (< 1,000 users)</option>
+                        <option value="medium">Medium (1K - 10K users)</option>
+                        <option value="large">Large (10K - 100K users)</option>
+                        <option value="enterprise">Enterprise (100K+ users)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="product-description">Product Description</label>
+                <textarea id="product-description" rows="3" placeholder="Describe the product functionality, key features, and business purpose..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="data-sensitivity">Data Sensitivity Level</label>
+                <select id="data-sensitivity">
+                    <option value="">Select sensitivity level</option>
+                    <option value="public">Public Data</option>
+                    <option value="internal">Internal Use Data</option>
+                    <option value="confidential">Confidential Data</option>
+                    <option value="restricted">Restricted/Highly Sensitive</option>
+                    <option value="regulated">Regulated Data (PII, PHI, PCI)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Comprehensive Assessment -->
+        <div id="comprehensive-assessment" class="assessment-section">
+            <!-- Technical Architecture -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-sitemap"></i> Technical Architecture</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tech-stack">Technology Stack</label>
+                        <textarea id="tech-stack" rows="3" placeholder="Frontend, backend, database, frameworks, libraries..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="architecture-pattern">Architecture Pattern</label>
+                        <select id="architecture-pattern">
+                            <option value="">Select pattern</option>
+                            <option value="monolithic">Monolithic</option>
+                            <option value="microservices">Microservices</option>
+                            <option value="serverless">Serverless</option>
+                            <option value="soa">Service-Oriented Architecture</option>
+                            <option value="jamstack">JAMstack</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="data-storage">Data Storage</label>
+                        <textarea id="data-storage" rows="2" placeholder="Databases, file storage, cache systems..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="third-party-services">Third-Party Integrations</label>
+                        <textarea id="third-party-services" rows="2" placeholder="External APIs, services, vendors..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authentication & Authorization -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-key"></i> Authentication & Authorization</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="auth-method">Authentication Method</label>
+                        <select id="auth-method" multiple>
+                            <option value="username-password">Username/Password</option>
+                            <option value="mfa">Multi-Factor Authentication</option>
+                            <option value="sso">Single Sign-On (SSO)</option>
+                            <option value="oauth">OAuth 2.0</option>
+                            <option value="saml">SAML</option>
+                            <option value="biometric">Biometric</option>
+                            <option value="certificate">Certificate-based</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="session-management">Session Management</label>
+                        <textarea id="session-management" rows="2" placeholder="Session timeout, token management, logout procedures..."></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="access-control">Access Control Model</label>
+                    <select id="access-control">
+                        <option value="">Select access control</option>
+                        <option value="rbac">Role-Based Access Control (RBAC)</option>
+                        <option value="abac">Attribute-Based Access Control (ABAC)</option>
+                        <option value="mac">Mandatory Access Control (MAC)</option>
+                        <option value="dac">Discretionary Access Control (DAC)</option>
+                        <option value="custom">Custom Access Control</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Data Protection -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-lock"></i> Data Protection</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="encryption-at-rest">Encryption at Rest</label>
+                        <select id="encryption-at-rest">
+                            <option value="">Select encryption</option>
+                            <option value="aes-256">AES-256</option>
+                            <option value="aes-128">AES-128</option>
+                            <option value="tde">Transparent Data Encryption</option>
+                            <option value="file-level">File-level Encryption</option>
+                            <option value="none">No Encryption</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="encryption-in-transit">Encryption in Transit</label>
+                        <select id="encryption-in-transit">
+                            <option value="">Select encryption</option>
+                            <option value="tls-1.3">TLS 1.3</option>
+                            <option value="tls-1.2">TLS 1.2</option>
+                            <option value="ssl">SSL/TLS</option>
+                            <option value="vpn">VPN</option>
+                            <option value="none">No Encryption</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="key-management">Key Management</label>
+                        <textarea id="key-management" rows="2" placeholder="Key generation, storage, rotation, and access policies..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="data-masking">Data Masking/Anonymization</label>
+                        <textarea id="data-masking" rows="2" placeholder="PII protection, data anonymization techniques..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Security -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-network-wired"></i> Network Security</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="network-controls">Network Controls</label>
+                        <select id="network-controls" multiple>
+                            <option value="firewall">Firewall</option>
+                            <option value="waf">Web Application Firewall (WAF)</option>
+                            <option value="ids">Intrusion Detection System (IDS)</option>
+                            <option value="ips">Intrusion Prevention System (IPS)</option>
+                            <option value="ddos">DDoS Protection</option>
+                            <option value="load-balancer">Load Balancer</option>
+                            <option value="cdn">Content Delivery Network (CDN)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="network-segmentation">Network Segmentation</label>
+                        <textarea id="network-segmentation" rows="2" placeholder="VLANs, subnets, network isolation..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Security -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-code"></i> Application Security</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="input-validation">Input Validation</label>
+                        <textarea id="input-validation" rows="2" placeholder="Data validation, sanitization, encoding techniques..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="output-encoding">Output Encoding</label>
+                        <textarea id="output-encoding" rows="2" placeholder="XSS prevention, output sanitization..."></textarea>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="sql-injection-protection">SQL Injection Protection</label>
+                        <select id="sql-injection-protection">
+                            <option value="">Select protection</option>
+                            <option value="prepared-statements">Prepared Statements</option>
+                            <option value="stored-procedures">Stored Procedures</option>
+                            <option value="orm">ORM Framework</option>
+                            <option value="input-validation">Input Validation</option>
+                            <option value="none">None Implemented</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="csrf-protection">CSRF Protection</label>
+                        <select id="csrf-protection">
+                            <option value="">Select protection</option>
+                            <option value="tokens">CSRF Tokens</option>
+                            <option value="samesite">SameSite Cookies</option>
+                            <option value="referer-check">Referer Header Check</option>
+                            <option value="custom">Custom Implementation</option>
+                            <option value="none">None Implemented</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitoring & Logging -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-chart-line"></i> Monitoring & Logging</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="security-monitoring">Security Monitoring</label>
+                        <textarea id="security-monitoring" rows="2" placeholder="SIEM, security analytics, threat detection..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="audit-logging">Audit Logging</label>
+                        <textarea id="audit-logging" rows="2" placeholder="Access logs, authentication events, data changes..."></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="incident-response">Incident Response Plan</label>
+                    <textarea id="incident-response" rows="3" placeholder="Incident detection, response procedures, escalation paths..."></textarea>
+                </div>
+            </div>
+
+            <!-- Compliance Requirements -->
+            <div class="assessment-category">
+                <h3><i class="fas fa-gavel"></i> Compliance Requirements</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="regulatory-requirements">Regulatory Requirements</label>
+                        <select id="regulatory-requirements" multiple>
+                            <option value="gdpr">GDPR</option>
+                            <option value="ccpa">CCPA</option>
+                            <option value="hipaa">HIPAA</option>
+                            <option value="pci-dss">PCI DSS</option>
+                            <option value="sox">SOX</option>
+                            <option value="iso-27001">ISO 27001</option>
+                            <option value="nist">NIST Framework</option>
+                            <option value="fedramp">FedRAMP</option>
+                            <option value="soc2">SOC 2</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="industry-standards">Industry Standards</label>
+                        <select id="industry-standards" multiple>
+                            <option value="owasp">OWASP Top 10</option>
+                            <option value="sans">SANS Top 25</option>
+                            <option value="cwe">CWE/SANS</option>
+                            <option value="mitre">MITRE ATT&CK</option>
+                            <option value="cisf">CIS Framework</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Assessment -->
+        <div id="quick-assessment" class="assessment-section" style="display: none;">
+            <div class="assessment-category">
+                <h3><i class="fas fa-search"></i> Quick Security Scan</h3>
+                <div class="form-group">
+                    <label for="quick-product-url">Product URL (if applicable)</label>
+                    <input type="url" id="quick-product-url" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label for="quick-auth-type">Authentication Type</label>
+                    <select id="quick-auth-type">
+                        <option value="">Select authentication</option>
+                        <option value="basic">Basic Authentication</option>
+                        <option value="session">Session-based</option>
+                        <option value="token">Token-based (JWT)</option>
+                        <option value="oauth">OAuth</option>
+                        <option value="sso">Single Sign-On</option>
+                        <option value="none">No Authentication</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quick-data-handling">Data Handling</label>
+                    <textarea id="quick-data-handling" rows="3" placeholder="What type of data does your product collect, process, or store?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="quick-security-concerns">Primary Security Concerns</label>
+                    <textarea id="quick-security-concerns" rows="3" placeholder="What are your main security concerns or areas of focus?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="quick-previous-incidents">Previous Security Incidents</label>
+                    <textarea id="quick-previous-incidents" rows="2" placeholder="Any previous security incidents or vulnerabilities discovered?"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance Assessment -->
+        <div id="compliance-assessment" class="assessment-section" style="display: none;">
+            <div class="assessment-category">
+                <h3><i class="fas fa-clipboard-check"></i> Compliance Review</h3>
+                <div class="form-group">
+                    <label for="target-compliance">Target Compliance Framework</label>
+                    <select id="target-compliance">
+                        <option value="">Select framework</option>
+                        <option value="gdpr">GDPR (General Data Protection Regulation)</option>
+                        <option value="hipaa">HIPAA (Health Insurance Portability and Accountability Act)</option>
+                        <option value="pci-dss">PCI DSS (Payment Card Industry Data Security Standard)</option>
+                        <option value="soc2">SOC 2 (Service Organization Control 2)</option>
+                        <option value="iso-27001">ISO 27001 (Information Security Management)</option>
+                        <option value="nist">NIST Cybersecurity Framework</option>
+                        <option value="fedramp">FedRAMP (Federal Risk and Authorization Management Program)</option>
+                        <option value="ccpa">CCPA (California Consumer Privacy Act)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="compliance-scope">Compliance Scope</label>
+                    <textarea id="compliance-scope" rows="3" placeholder="Which parts of your product/organization need to be compliant?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="current-controls">Current Security Controls</label>
+                    <textarea id="current-controls" rows="4" placeholder="What security controls and policies are currently in place?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="audit-timeline">Audit Timeline</label>
+                    <select id="audit-timeline">
+                        <option value="">Select timeline</option>
+                        <option value="immediate">Immediate (< 1 month)</option>
+                        <option value="short">Short-term (1-3 months)</option>
+                        <option value="medium">Medium-term (3-6 months)</option>
+                        <option value="long">Long-term (6+ months)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Assessment Button -->
+        <div class="generate-section">
+            <button class="generate-btn" id="generate-assessment">
+                <i class="fas fa-shield-alt"></i>
+                Generate Security Assessment
+            </button>
+        </div>
+
+        <!-- Assessment Output -->
+        <div id="assessment-output" class="output-section" style="display: none;">
+            <div class="output-header">
+                <h2><i class="fas fa-file-alt"></i> Security Assessment Report</h2>
+                <div class="output-actions">
+                    <button class="action-btn copy-btn">
+                        <i class="fas fa-copy"></i>
+                        Copy Report
+                    </button>
+                    <button class="action-btn download-btn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </button>
+                    <button class="action-btn export-html-btn">
+                        <i class="fas fa-file-code"></i>
+                        Export HTML
+                    </button>
+                    <button class="action-btn new-assessment-btn">
+                        <i class="fas fa-plus"></i>
+                        New Assessment
+                    </button>
+                </div>
+            </div>
+            
+            <div class="assessment-document" id="assessment-content">
+                <!-- Generated assessment will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="product-security-assessment.js"></script>
+</body>
+</html>

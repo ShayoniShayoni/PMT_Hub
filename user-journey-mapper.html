@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Journey Mapper - PM Toolkit</title>
+    <link rel="stylesheet" href="user-journey-mapper.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🗺️ User Journey Mapper</h1>
+            <p>Map comprehensive user journeys including touchpoints, pain points, opportunities, and emotional states throughout the experience</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section" id="input-section">
+                <div class="section-header">
+                    <h2>✨ Define Your User Journey</h2>
+                    <div class="input-mode-toggle">
+                        <button class="mode-btn active" data-mode="form">📝 Form Mode</button>
+                        <button class="mode-btn" data-mode="prompt">💬 Prompt Mode</button>
+                    </div>
+                </div>
+
+                <!-- Form Mode -->
+                <div class="input-mode" id="form-mode">
+                    <form class="journey-form" id="journey-form">
+                        <!-- User Persona Section -->
+                        <div class="form-section persona-section">
+                            <h3>👤 User Persona Profile</h3>
+                            
+                            <!-- Basic Demographics -->
+                            <div class="subsection">
+                                <h4>Demographics</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="persona-name">Persona Name</label>
+                                        <input type="text" id="persona-name" placeholder="e.g., Sarah the Busy Professional" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="age-range">Age Range</label>
+                                        <select id="age-range">
+                                            <option value="18-25">18-25</option>
+                                            <option value="26-35" selected>26-35</option>
+                                            <option value="36-45">36-45</option>
+                                            <option value="46-55">46-55</option>
+                                            <option value="55+">55+</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="location">Location</label>
+                                        <input type="text" id="location" placeholder="e.g., Urban, Mumbai">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="occupation">Occupation</label>
+                                        <input type="text" id="occupation" placeholder="e.g., Marketing Manager">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tech-savviness">Tech Savviness</label>
+                                        <select id="tech-savviness">
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate" selected>Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="expert">Expert</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="income-level">Income Level</label>
+                                        <select id="income-level">
+                                            <option value="low">Low (< ₹5L)</option>
+                                            <option value="medium" selected>Medium (₹5-15L)</option>
+                                            <option value="high">High (₹15-30L)</option>
+                                            <option value="premium">Premium (> ₹30L)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Goals & Motivations -->
+                            <div class="subsection">
+                                <h4>Goals & Motivations</h4>
+                                <div class="form-group">
+                                    <label for="primary-goal">Primary Goal</label>
+                                    <input type="text" id="primary-goal" placeholder="e.g., Find a reliable food delivery service for busy weekdays" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="secondary-goals">Secondary Goals</label>
+                                    <textarea id="secondary-goals" placeholder="e.g., Save time, ensure healthy options, stay within budget" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="motivations">Key Motivations</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="convenience">
+                                            <span>Convenience</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="time-saving">
+                                            <span>Time Saving</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="cost-effectiveness">
+                                            <span>Cost Effectiveness</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="quality">
+                                            <span>Quality</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="social-status">
+                                            <span>Social Status</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="motivations" value="personal-growth">
+                                            <span>Personal Growth</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interests & Preferences -->
+                            <div class="subsection">
+                                <h4>Interests & Preferences</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="interests">Key Interests</label>
+                                        <input type="text" id="interests" placeholder="e.g., Health & fitness, technology, travel">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="preferred-channels">Preferred Communication Channels</label>
+                                        <select id="preferred-channels" multiple>
+                                            <option value="mobile-app">Mobile App</option>
+                                            <option value="website">Website</option>
+                                            <option value="email">Email</option>
+                                            <option value="sms">SMS</option>
+                                            <option value="phone">Phone</option>
+                                            <option value="social-media">Social Media</option>
+                                            <option value="push-notifications">Push Notifications</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pain-points">Current Pain Points</label>
+                                    <textarea id="pain-points" placeholder="e.g., Limited time for meal planning, inconsistent food quality from current providers" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Journey Definition Section -->
+                        <div class="form-section journey-section">
+                            <h3>🛤️ Journey Definition</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="journey-type">Journey Type</label>
+                                    <select id="journey-type" required>
+                                        <option value="">Select journey type</option>
+                                        <option value="customer-acquisition">Customer Acquisition</option>
+                                        <option value="onboarding">User Onboarding</option>
+                                        <option value="purchase">Purchase Journey</option>
+                                        <option value="support">Customer Support</option>
+                                        <option value="retention">User Retention</option>
+                                        <option value="feature-adoption">Feature Adoption</option>
+                                        <option value="renewal">Subscription Renewal</option>
+                                        <option value="custom">Custom Journey</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="journey-scope">Journey Scope</label>
+                                    <select id="journey-scope">
+                                        <option value="end-to-end">End-to-End Experience</option>
+                                        <option value="specific-task">Specific Task</option>
+                                        <option value="feature-focus">Feature-Focused</option>
+                                        <option value="problem-solving">Problem Solving</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="journey-description">Journey Description</label>
+                                <textarea id="journey-description" placeholder="e.g., Complete journey from discovering the food delivery app to becoming a regular user, including first order and ongoing usage" rows="4" required></textarea>
+                            </div>
+
+                            <!-- Journey Phases -->
+                            <div class="journey-phases">
+                                <h4>Journey Phases</h4>
+                                <div class="phases-container" id="phases-container">
+                                    <!-- Default phases will be added here dynamically -->
+                                </div>
+                                <button type="button" class="add-phase-btn" id="add-phase-btn">+ Add Phase</button>
+                            </div>
+                        </div>
+
+                        <!-- Context & Environment -->
+                        <div class="form-section context-section">
+                            <h3>🌍 Context & Environment</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="usage-context">Usage Context</label>
+                                    <select id="usage-context">
+                                        <option value="home">At Home</option>
+                                        <option value="work">At Work</option>
+                                        <option value="commuting">While Commuting</option>
+                                        <option value="travel">While Traveling</option>
+                                        <option value="social">In Social Settings</option>
+                                        <option value="mixed">Mixed Contexts</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="device-usage">Primary Device</label>
+                                    <select id="device-usage">
+                                        <option value="mobile">Mobile Phone</option>
+                                        <option value="desktop">Desktop Computer</option>
+                                        <option value="tablet">Tablet</option>
+                                        <option value="multi-device">Multi-Device</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="external-factors">External Factors & Constraints</label>
+                                <textarea id="external-factors" placeholder="e.g., Time pressure during lunch hours, limited internet connectivity, budget constraints" rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="generate-btn" id="generate-form-btn">
+                            <span class="btn-text">🗺️ Generate User Journey Map</span>
+                            <div class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Generating Journey...
+                            </div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Prompt Mode -->
+                <div class="input-mode" id="prompt-mode" style="display: none;">
+                    <form class="prompt-form" id="prompt-form">
+                        <div class="form-section">
+                            <h3>💬 Describe Your User Journey</h3>
+                            
+                            <div class="form-group">
+                                <label for="persona-prompt">User Persona Description</label>
+                                <textarea 
+                                    id="persona-prompt" 
+                                    placeholder="Describe your user persona including demographics, goals, motivations, and pain points. For example: 'Sarah is a 28-year-old marketing manager living in Mumbai. She's tech-savvy but always busy with work. Her primary goal is to find convenient, healthy meal options during her hectic workdays. She values time-saving solutions and is willing to pay premium for quality and convenience. Her main pain points include limited time for meal planning and inconsistent food quality from current delivery services.'"
+                                    rows="6"
+                                    maxlength="1000"
+                                    required
+                                ></textarea>
+                                <div class="char-count">
+                                    <span id="persona-char-count">0</span>/1000
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="journey-prompt">Journey Description</label>
+                                <textarea 
+                                    id="journey-prompt" 
+                                    placeholder="Describe the complete user journey you want to map. Include the context, starting point, key phases, and desired outcome. For example: 'Map Sarah's complete journey from discovering our food delivery app through social media ads to becoming a regular weekly user. Include her initial research phase, first-time app download and setup, placing her first order, post-delivery experience, and the factors that drive her to become a loyal customer. Focus on touchpoints across mobile app, website, customer service, and delivery experience.'"
+                                    rows="6"
+                                    maxlength="1500"
+                                    required
+                                ></textarea>
+                                <div class="char-count">
+                                    <span id="journey-char-count">0</span>/1500
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="journey-focus">Journey Focus</label>
+                                    <select id="journey-focus">
+                                        <option value="comprehensive">Comprehensive Mapping</option>
+                                        <option value="pain-points">Pain Points Focus</option>
+                                        <option value="opportunities">Opportunity Identification</option>
+                                        <option value="emotional-journey">Emotional Journey</option>
+                                        <option value="touchpoint-analysis">Touchpoint Analysis</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="detail-level">Detail Level</label>
+                                    <select id="detail-level">
+                                        <option value="high">High Detail</option>
+                                        <option value="medium" selected>Medium Detail</option>
+                                        <option value="overview">Overview Level</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="generate-btn" id="generate-prompt-btn">
+                            <span class="btn-text">🗺️ Generate Journey Map from Description</span>
+                            <div class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Analyzing & Generating...
+                            </div>
+                        </button>
+                    </form>
+
+                    <!-- Example Prompts -->
+                    <div class="examples-section">
+                        <h4>💡 Example Scenarios</h4>
+                        <div class="examples-grid">
+                            <div class="example-card" data-example="ecommerce">
+                                <div class="example-icon">🛒</div>
+                                <h5>E-commerce Purchase</h5>
+                                <p>First-time buyer discovering and purchasing from an online fashion store</p>
+                            </div>
+                            <div class="example-card" data-example="banking">
+                                <div class="example-icon">💳</div>
+                                <h5>Digital Banking Onboarding</h5>
+                                <p>New customer opening account and using mobile banking for the first time</p>
+                            </div>
+                            <div class="example-card" data-example="healthcare">
+                                <div class="example-icon">🏥</div>
+                                <h5>Telemedicine Journey</h5>
+                                <p>Patient using telehealth platform for consultation and follow-up care</p>
+                            </div>
+                            <div class="example-card" data-example="education">
+                                <div class="example-icon">📚</div>
+                                <h5>Online Learning</h5>
+                                <p>Student enrolling in and completing an online certification course</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Map Output Section -->
+            <div class="journey-output-section" id="journey-output-section" style="display: none;">
+                <div class="section-header">
+                    <h2>🗺️ User Journey Map</h2>
+                    <div class="output-actions">
+                        <button class="view-btn active" data-view="visual">📊 Visual Map</button>
+                        <button class="view-btn" data-view="detailed">📋 Detailed View</button>
+                        <button class="view-btn" data-view="insights">💡 Insights</button>
+                        <button class="export-btn" id="export-journey-btn">📤 Export</button>
+                        <button class="new-journey-btn" id="new-journey-btn">➕ New Journey</button>
+                    </div>
+                </div>
+
+                <!-- Visual Journey Map -->
+                <div class="journey-view" id="visual-view">
+                    <div class="journey-header">
+                        <div class="persona-summary" id="persona-summary">
+                            <!-- Persona summary will be populated here -->
+                        </div>
+                        <div class="journey-overview" id="journey-overview">
+                            <!-- Journey overview will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="journey-map-canvas" id="journey-map-canvas">
+                        <!-- Visual journey map will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Detailed View -->
+                <div class="journey-view" id="detailed-view" style="display: none;">
+                    <div class="detailed-phases" id="detailed-phases">
+                        <!-- Detailed phase breakdown will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Insights View -->
+                <div class="journey-view" id="insights-view" style="display: none;">
+                    <div class="insights-content">
+                        <div class="insights-section">
+                            <h4>🔍 Key Insights</h4>
+                            <div class="insights-grid" id="key-insights">
+                                <!-- Key insights will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="insights-section">
+                            <h4>😰 Critical Pain Points</h4>
+                            <div class="pain-points-list" id="critical-pain-points">
+                                <!-- Critical pain points will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="insights-section">
+                            <h4>🚀 Improvement Opportunities</h4>
+                            <div class="opportunities-list" id="improvement-opportunities">
+                                <!-- Improvement opportunities will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="insights-section">
+                            <h4>📊 Emotional Journey Analysis</h4>
+                            <div class="emotional-analysis" id="emotional-analysis">
+                                <!-- Emotional journey analysis will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="user-journey-mapper.js"></script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Launch Checklist - PM Toolkit</title>
+    <link rel="stylesheet" href="product-launch-checklist.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="window.location.href='pm-toolkit-hub.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Hub
+                </button>
+                <div class="header-title">
+                    <h1><i class="fas fa-rocket"></i> Product Launch Checklist</h1>
+                    <p>Comprehensive pre-launch, launch, and post-launch activities tracker</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Launch Type Selector -->
+        <div class="launch-type-selector">
+            <button class="type-btn active" data-type="comprehensive">
+                <i class="fas fa-list-check"></i>
+                <span>Full Launch</span>
+                <small>Complete checklist for major product launches</small>
+            </button>
+            <button class="type-btn" data-type="feature">
+                <i class="fas fa-plus-circle"></i>
+                <span>Feature Launch</span>
+                <small>Focused checklist for feature releases</small>
+            </button>
+            <button class="type-btn" data-type="beta">
+                <i class="fas fa-flask"></i>
+                <span>Beta Launch</span>
+                <small>Beta testing and validation checklist</small>
+            </button>
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-info-section">
+            <h3><i class="fas fa-info-circle"></i> Launch Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="product-name">Product/Feature Name</label>
+                    <input type="text" id="product-name" placeholder="Enter product or feature name">
+                </div>
+                <div class="form-group">
+                    <label for="launch-date">Target Launch Date</label>
+                    <input type="date" id="launch-date">
+                </div>
+                <div class="form-group">
+                    <label for="launch-type">Launch Type</label>
+                    <select id="launch-type">
+                        <option value="">Select launch type</option>
+                        <option value="major">Major Product Launch</option>
+                        <option value="minor">Minor Product Update</option>
+                        <option value="feature">New Feature</option>
+                        <option value="beta">Beta Release</option>
+                        <option value="hotfix">Hotfix/Patch</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="target-audience">Target Audience</label>
+                    <input type="text" id="target-audience" placeholder="e.g., Existing customers, New market segment">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="launch-goals">Launch Goals & Success Metrics</label>
+                <textarea id="launch-goals" rows="3" placeholder="Define what success looks like for this launch..."></textarea>
+            </div>
+        </div>
+
+        <!-- Checklist Sections -->
+        <div class="checklist-container">
+            <!-- Pre-Launch Phase -->
+            <div class="phase-section" id="pre-launch-section">
+                <div class="phase-header">
+                    <h2><i class="fas fa-calendar-check"></i> Pre-Launch Phase</h2>
+                    <div class="phase-progress">
+                        <span class="progress-text">0% Complete</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Development -->
+                <div class="category-section">
+                    <h3><i class="fas fa-code"></i> Product Development</h3>
+                    <div class="checklist-items" data-category="development">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="dev-1">
+                            <label for="dev-1">
+                                <span class="item-text">Core functionality development completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="dev-2">
+                            <label for="dev-2">
+                                <span class="item-text">Code review and quality assurance completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="dev-3">
+                            <label for="dev-3">
+                                <span class="item-text">Security testing and vulnerability assessment</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="dev-4">
+                            <label for="dev-4">
+                                <span class="item-text">Performance testing and optimization</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="dev-5">
+                            <label for="dev-5">
+                                <span class="item-text">Cross-platform compatibility testing</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="dev-6">
+                            <label for="dev-6">
+                                <span class="item-text">Integration testing with existing systems</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testing & QA -->
+                <div class="category-section">
+                    <h3><i class="fas fa-bug"></i> Testing & Quality Assurance</h3>
+                    <div class="checklist-items" data-category="testing">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="qa-1">
+                            <label for="qa-1">
+                                <span class="item-text">Functional testing completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="qa-2">
+                            <label for="qa-2">
+                                <span class="item-text">User acceptance testing (UAT) completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="qa-3">
+                            <label for="qa-3">
+                                <span class="item-text">Load testing and stress testing</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="qa-4">
+                            <label for="qa-4">
+                                <span class="item-text">Regression testing completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="qa-5">
+                            <label for="qa-5">
+                                <span class="item-text">Accessibility testing (WCAG compliance)</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="qa-6">
+                            <label for="qa-6">
+                                <span class="item-text">Browser compatibility testing</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentation -->
+                <div class="category-section">
+                    <h3><i class="fas fa-file-alt"></i> Documentation</h3>
+                    <div class="checklist-items" data-category="documentation">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="doc-1">
+                            <label for="doc-1">
+                                <span class="item-text">User documentation and help guides</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="doc-2">
+                            <label for="doc-2">
+                                <span class="item-text">API documentation (if applicable)</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="doc-3">
+                            <label for="doc-3">
+                                <span class="item-text">Technical documentation for support team</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="doc-4">
+                            <label for="doc-4">
+                                <span class="item-text">Release notes prepared</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="doc-5">
+                            <label for="doc-5">
+                                <span class="item-text">FAQ and troubleshooting guides</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing & Communications -->
+                <div class="category-section">
+                    <h3><i class="fas fa-bullhorn"></i> Marketing & Communications</h3>
+                    <div class="checklist-items" data-category="marketing">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="mkt-1">
+                            <label for="mkt-1">
+                                <span class="item-text">Launch messaging and positioning defined</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="mkt-2">
+                            <label for="mkt-2">
+                                <span class="item-text">Press release and media kit prepared</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="mkt-3">
+                            <label for="mkt-3">
+                                <span class="item-text">Social media content and campaign planned</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="mkt-4">
+                            <label for="mkt-4">
+                                <span class="item-text">Website updates and landing pages ready</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="mkt-5">
+                            <label for="mkt-5">
+                                <span class="item-text">Email marketing campaigns prepared</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="mkt-6">
+                            <label for="mkt-6">
+                                <span class="item-text">Influencer and partnership outreach</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legal & Compliance -->
+                <div class="category-section">
+                    <h3><i class="fas fa-gavel"></i> Legal & Compliance</h3>
+                    <div class="checklist-items" data-category="legal">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="legal-1">
+                            <label for="legal-1">
+                                <span class="item-text">Privacy policy and terms of service updated</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="legal-2">
+                            <label for="legal-2">
+                                <span class="item-text">GDPR/data protection compliance verified</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="legal-3">
+                            <label for="legal-3">
+                                <span class="item-text">Intellectual property clearance obtained</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="legal-4">
+                            <label for="legal-4">
+                                <span class="item-text">Regulatory compliance verified (if applicable)</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infrastructure & Operations -->
+                <div class="category-section">
+                    <h3><i class="fas fa-server"></i> Infrastructure & Operations</h3>
+                    <div class="checklist-items" data-category="infrastructure">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="infra-1">
+                            <label for="infra-1">
+                                <span class="item-text">Production environment setup and tested</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="infra-2">
+                            <label for="infra-2">
+                                <span class="item-text">Monitoring and alerting systems configured</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="infra-3">
+                            <label for="infra-3">
+                                <span class="item-text">Backup and disaster recovery plan tested</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="infra-4">
+                            <label for="infra-4">
+                                <span class="item-text">CDN and caching strategies implemented</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="infra-5">
+                            <label for="infra-5">
+                                <span class="item-text">Auto-scaling and load balancing configured</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Launch Phase -->
+            <div class="phase-section" id="launch-section">
+                <div class="phase-header">
+                    <h2><i class="fas fa-rocket"></i> Launch Phase</h2>
+                    <div class="phase-progress">
+                        <span class="progress-text">0% Complete</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Launch Day Activities -->
+                <div class="category-section">
+                    <h3><i class="fas fa-calendar-day"></i> Launch Day Activities</h3>
+                    <div class="checklist-items" data-category="launch-day">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="launch-1">
+                            <label for="launch-1">
+                                <span class="item-text">Final production deployment completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="launch-2">
+                            <label for="launch-2">
+                                <span class="item-text">System health checks and smoke tests passed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="launch-3">
+                            <label for="launch-3">
+                                <span class="item-text">Feature flags and rollout controls activated</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="launch-4">
+                            <label for="launch-4">
+                                <span class="item-text">Marketing campaigns activated</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="launch-5">
+                            <label for="launch-5">
+                                <span class="item-text">Press release and announcements published</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="launch-6">
+                            <label for="launch-6">
+                                <span class="item-text">Social media announcements posted</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communication & Support -->
+                <div class="category-section">
+                    <h3><i class="fas fa-headset"></i> Communication & Support</h3>
+                    <div class="checklist-items" data-category="communication">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="comm-1">
+                            <label for="comm-1">
+                                <span class="item-text">Support team briefed and ready</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="comm-2">
+                            <label for="comm-2">
+                                <span class="item-text">Customer communication channels monitored</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="comm-3">
+                            <label for="comm-3">
+                                <span class="item-text">Key stakeholders and customers notified</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="comm-4">
+                            <label for="comm-4">
+                                <span class="item-text">Internal teams and partners informed</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring & Analytics -->
+                <div class="category-section">
+                    <h3><i class="fas fa-chart-line"></i> Monitoring & Analytics</h3>
+                    <div class="checklist-items" data-category="monitoring">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="monitor-1">
+                            <label for="monitor-1">
+                                <span class="item-text">Real-time system monitoring activated</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="monitor-2">
+                            <label for="monitor-2">
+                                <span class="item-text">User analytics and tracking implemented</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="monitor-3">
+                            <label for="monitor-3">
+                                <span class="item-text">Performance metrics dashboard setup</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="monitor-4">
+                            <label for="monitor-4">
+                                <span class="item-text">Error tracking and reporting configured</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Launch Phase -->
+            <div class="phase-section" id="post-launch-section">
+                <div class="phase-header">
+                    <h2><i class="fas fa-chart-bar"></i> Post-Launch Phase</h2>
+                    <div class="phase-progress">
+                        <span class="progress-text">0% Complete</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- First 24 Hours -->
+                <div class="category-section">
+                    <h3><i class="fas fa-clock"></i> First 24 Hours</h3>
+                    <div class="checklist-items" data-category="first-24h">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="post-1">
+                            <label for="post-1">
+                                <span class="item-text">System stability and performance monitoring</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="post-2">
+                            <label for="post-2">
+                                <span class="item-text">User feedback and support ticket monitoring</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="post-3">
+                            <label for="post-3">
+                                <span class="item-text">Initial metrics and KPI tracking</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="post-4">
+                            <label for="post-4">
+                                <span class="item-text">Social media and press coverage monitoring</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- First Week -->
+                <div class="category-section">
+                    <h3><i class="fas fa-calendar-week"></i> First Week</h3>
+                    <div class="checklist-items" data-category="first-week">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="week-1">
+                            <label for="week-1">
+                                <span class="item-text">Comprehensive performance analysis completed</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="week-2">
+                            <label for="week-2">
+                                <span class="item-text">User feedback analysis and categorization</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="week-3">
+                            <label for="week-3">
+                                <span class="item-text">Bug fixes and critical issues addressed</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="week-4">
+                            <label for="week-4">
+                                <span class="item-text">Marketing campaign performance review</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- First Month -->
+                <div class="category-section">
+                    <h3><i class="fas fa-calendar"></i> First Month</h3>
+                    <div class="checklist-items" data-category="first-month">
+                        <div class="checklist-item" data-priority="high">
+                            <input type="checkbox" id="month-1">
+                            <label for="month-1">
+                                <span class="item-text">Comprehensive launch retrospective conducted</span>
+                                <span class="priority-badge high">High</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="month-2">
+                            <label for="month-2">
+                                <span class="item-text">Success metrics vs. goals analysis</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="month-3">
+                            <label for="month-3">
+                                <span class="item-text">Customer satisfaction survey results reviewed</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="medium">
+                            <input type="checkbox" id="month-4">
+                            <label for="month-4">
+                                <span class="item-text">Future iteration and improvement planning</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </label>
+                        </div>
+                        <div class="checklist-item" data-priority="low">
+                            <input type="checkbox" id="month-5">
+                            <label for="month-5">
+                                <span class="item-text">Case studies and success stories documented</span>
+                                <span class="priority-badge low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Summary -->
+        <div class="progress-summary">
+            <h3><i class="fas fa-trophy"></i> Launch Progress Summary</h3>
+            <div class="summary-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-completed">0</div>
+                    <div class="stat-label">Tasks Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-remaining">0</div>
+                    <div class="stat-label">Tasks Remaining</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="overall-progress">0%</div>
+                    <div class="stat-label">Overall Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="high-priority-remaining">0</div>
+                    <div class="stat-label">High Priority Remaining</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn export-btn">
+                <i class="fas fa-download"></i>
+                Export Checklist
+            </button>
+            <button class="action-btn progress-btn">
+                <i class="fas fa-chart-pie"></i>
+                Progress Report
+            </button>
+            <button class="action-btn reset-btn">
+                <i class="fas fa-refresh"></i>
+                Reset All
+            </button>
+            <button class="action-btn save-btn">
+                <i class="fas fa-save"></i>
+                Save Progress
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="product-launch-checklist.js"></script>
+</body>
+</html>

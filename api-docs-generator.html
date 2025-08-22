@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation Generator - PM Toolkit Hub</title>
+    <link rel="stylesheet" href="api-docs-generator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dark.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="nav-actions">
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to Hub</a>
+            </div>
+            <h1>🔧 API Documentation Generator</h1>
+            <p>Generate comprehensive API documentation including endpoints, authentication, error handling, and code examples.</p>
+        </div>
+
+        <!-- Input Mode Toggle -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="comprehensive">📚 Full Documentation</button>
+            <button class="mode-btn" data-mode="quick">⚡ Quick Reference</button>
+        </div>
+
+        <!-- Comprehensive Documentation Mode -->
+        <div class="input-section" id="comprehensive-mode">
+            <div class="form-container">
+                <!-- API Overview -->
+                <div class="form-section">
+                    <h2>🌐 API Overview</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="api-name">API Name *</label>
+                            <input type="text" id="api-name" placeholder="e.g., Product Management API" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="api-version">Version *</label>
+                            <input type="text" id="api-version" placeholder="e.g., v1.0.0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="base-url">Base URL *</label>
+                            <input type="url" id="base-url" placeholder="https://api.example.com/v1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="api-type">API Type</label>
+                            <select id="api-type">
+                                <option value="REST">REST API</option>
+                                <option value="GraphQL">GraphQL</option>
+                                <option value="WebSocket">WebSocket</option>
+                                <option value="gRPC">gRPC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="api-description">API Description *</label>
+                        <textarea id="api-description" rows="3" placeholder="Brief description of what this API does and its main purpose" required maxlength="500"></textarea>
+                        <div class="char-count">0/500</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-info">Contact Information</label>
+                        <input type="text" id="contact-info" placeholder="Developer contact email or team">
+                    </div>
+                </div>
+
+                <!-- Authentication -->
+                <div class="form-section">
+                    <h2>🔐 Authentication</h2>
+                    <div class="form-group">
+                        <label for="auth-type">Authentication Type *</label>
+                        <select id="auth-type" required>
+                            <option value="">Select Authentication</option>
+                            <option value="bearer-token">Bearer Token</option>
+                            <option value="api-key">API Key</option>
+                            <option value="oauth2">OAuth 2.0</option>
+                            <option value="basic-auth">Basic Authentication</option>
+                            <option value="jwt">JWT</option>
+                            <option value="none">No Authentication</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-description">Authentication Details</label>
+                        <textarea id="auth-description" rows="3" placeholder="Describe how authentication works, where to include tokens, etc." maxlength="400"></textarea>
+                        <div class="char-count">0/400</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="auth-header">Header Name</label>
+                            <input type="text" id="auth-header" placeholder="e.g., Authorization, X-API-Key">
+                        </div>
+                        <div class="form-group">
+                            <label for="auth-format">Token Format</label>
+                            <input type="text" id="auth-format" placeholder="e.g., Bearer {token}, {api_key}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Endpoints -->
+                <div class="form-section">
+                    <h2>🔗 API Endpoints</h2>
+                    
+                    <!-- Endpoint 1 -->
+                    <div class="endpoint-section">
+                        <h3>📍 Endpoint 1</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-1-method">HTTP Method *</label>
+                                <select id="endpoint-1-method" required>
+                                    <option value="">Select Method</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="PATCH">PATCH</option>
+                                    <option value="DELETE">DELETE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-1-path">Endpoint Path *</label>
+                                <input type="text" id="endpoint-1-path" placeholder="/users" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="endpoint-1-description">Description *</label>
+                            <textarea id="endpoint-1-description" rows="2" placeholder="What this endpoint does" required maxlength="200"></textarea>
+                            <div class="char-count">0/200</div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-1-parameters">Parameters</label>
+                                <textarea id="endpoint-1-parameters" rows="3" placeholder="List parameters (query, path, body) - one per line&#10;e.g., id (path): User ID - required&#10;limit (query): Number of results - optional"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-1-response">Response Example</label>
+                                <textarea id="endpoint-1-response" rows="3" placeholder="JSON response example" class="code-input"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endpoint 2 -->
+                    <div class="endpoint-section">
+                        <h3>📍 Endpoint 2</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-2-method">HTTP Method</label>
+                                <select id="endpoint-2-method">
+                                    <option value="">Select Method</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="PATCH">PATCH</option>
+                                    <option value="DELETE">DELETE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-2-path">Endpoint Path</label>
+                                <input type="text" id="endpoint-2-path" placeholder="/users/{id}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="endpoint-2-description">Description</label>
+                            <textarea id="endpoint-2-description" rows="2" placeholder="What this endpoint does" maxlength="200"></textarea>
+                            <div class="char-count">0/200</div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-2-parameters">Parameters</label>
+                                <textarea id="endpoint-2-parameters" rows="3" placeholder="List parameters (query, path, body) - one per line"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-2-response">Response Example</label>
+                                <textarea id="endpoint-2-response" rows="3" placeholder="JSON response example" class="code-input"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endpoint 3 -->
+                    <div class="endpoint-section">
+                        <h3>📍 Endpoint 3</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-3-method">HTTP Method</label>
+                                <select id="endpoint-3-method">
+                                    <option value="">Select Method</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="PATCH">PATCH</option>
+                                    <option value="DELETE">DELETE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-3-path">Endpoint Path</label>
+                                <input type="text" id="endpoint-3-path" placeholder="/users/{id}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="endpoint-3-description">Description</label>
+                            <textarea id="endpoint-3-description" rows="2" placeholder="What this endpoint does" maxlength="200"></textarea>
+                            <div class="char-count">0/200</div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endpoint-3-parameters">Parameters</label>
+                                <textarea id="endpoint-3-parameters" rows="3" placeholder="List parameters (query, path, body) - one per line"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="endpoint-3-response">Response Example</label>
+                                <textarea id="endpoint-3-response" rows="3" placeholder="JSON response example" class="code-input"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Handling -->
+                <div class="form-section">
+                    <h2>⚠️ Error Handling</h2>
+                    <div class="form-group">
+                        <label for="error-format">Error Response Format</label>
+                        <textarea id="error-format" rows="4" placeholder="Standard error response format (JSON)" class="code-input"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="common-errors">Common Error Codes</label>
+                        <textarea id="common-errors" rows="5" placeholder="List common error codes and descriptions&#10;e.g., 400: Bad Request - Invalid parameters&#10;401: Unauthorized - Invalid API key&#10;404: Not Found - Resource not found&#10;500: Internal Server Error - Server error"></textarea>
+                    </div>
+                </div>
+
+                <!-- Rate Limiting -->
+                <div class="form-section">
+                    <h2>🚦 Rate Limiting</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rate-limit">Rate Limit</label>
+                            <input type="text" id="rate-limit" placeholder="e.g., 1000 requests per hour">
+                        </div>
+                        <div class="form-group">
+                            <label for="rate-limit-headers">Rate Limit Headers</label>
+                            <input type="text" id="rate-limit-headers" placeholder="e.g., X-RateLimit-Limit, X-RateLimit-Remaining">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rate-limit-description">Rate Limiting Details</label>
+                        <textarea id="rate-limit-description" rows="2" placeholder="Describe rate limiting behavior and how to handle rate limit exceeded errors"></textarea>
+                    </div>
+                </div>
+
+                <!-- Code Examples -->
+                <div class="form-section">
+                    <h2>💻 Code Examples</h2>
+                    <div class="form-group">
+                        <label for="code-language">Primary Language</label>
+                        <select id="code-language">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="curl">cURL</option>
+                            <option value="php">PHP</option>
+                            <option value="ruby">Ruby</option>
+                            <option value="java">Java</option>
+                            <option value="csharp">C#</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="code-example">Code Example</label>
+                        <textarea id="code-example" rows="6" placeholder="Provide a code example for making API requests" class="code-input"></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn">
+                    Generate API Documentation
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Reference Mode -->
+        <div class="input-section" id="quick-mode" style="display: none;">
+            <div class="form-container">
+                <div class="quick-intro">
+                    <h3>⚡ Quick API Reference</h3>
+                    <p>Generate a streamlined API reference with essential endpoints and examples.</p>
+                </div>
+
+                <div class="form-section">
+                    <h2>📋 Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quick-api-name">API Name *</label>
+                            <input type="text" id="quick-api-name" placeholder="Your API name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quick-base-url">Base URL *</label>
+                            <input type="url" id="quick-base-url" placeholder="https://api.example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-description">What does your API do? *</label>
+                        <textarea id="quick-description" rows="2" placeholder="Brief description of your API's purpose" required maxlength="300"></textarea>
+                        <div class="char-count">0/300</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quick-auth">Authentication *</label>
+                            <select id="quick-auth" required>
+                                <option value="">Select Authentication</option>
+                                <option value="API Key">API Key</option>
+                                <option value="Bearer Token">Bearer Token</option>
+                                <option value="OAuth 2.0">OAuth 2.0</option>
+                                <option value="None">No Authentication</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quick-format">Data Format</label>
+                            <select id="quick-format">
+                                <option value="JSON">JSON</option>
+                                <option value="XML">XML</option>
+                                <option value="Form Data">Form Data</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-endpoints">Main Endpoints *</label>
+                        <textarea id="quick-endpoints" rows="4" placeholder="List your main endpoints, one per line:&#10;GET /users - Get all users&#10;POST /users - Create a user&#10;GET /users/{id} - Get specific user&#10;DELETE /users/{id} - Delete a user" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-example">Sample Response</label>
+                        <textarea id="quick-example" rows="4" placeholder="Provide a sample JSON response" class="code-input"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-errors">Common Errors</label>
+                        <textarea id="quick-errors" rows="3" placeholder="List common error codes:&#10;400 - Bad Request&#10;401 - Unauthorized&#10;404 - Not Found"></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn">
+                    Generate Quick Reference
+                </button>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section" id="output-section" style="display: none;">
+            <div class="output-header">
+                <h2>📖 API Documentation</h2>
+                <div class="output-actions">
+                    <button class="action-btn copy-btn">📋 Copy Docs</button>
+                    <button class="action-btn download-btn">📥 Download</button>
+                    <button class="action-btn export-html-btn">🌐 Export HTML</button>
+                    <button class="action-btn secondary new-docs-btn">➕ New Docs</button>
+                </div>
+            </div>
+            
+            <div class="api-document" id="api-output">
+                <!-- Generated API documentation will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="api-docs-generator.js"></script>
+</body>
+</html>

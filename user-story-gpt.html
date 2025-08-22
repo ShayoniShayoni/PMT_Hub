@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Item Generator - PM Toolkit Hub</title>
+    <link rel="stylesheet" href="user-story-gpt.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="page-title">Work Item Generator</h1>
+                <p class="page-subtitle">Generate professional epics, scenarios, features, and user stories with acceptance criteria</p>
+                <a href="pm-toolkit-hub.html" class="back-link">← Back to Hub</a>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="section-content">
+                <h2 class="section-title">Describe Your Feature or Requirement</h2>
+                
+                <form id="work-item-form" class="work-item-form">
+                    <!-- Work Item Type Selection -->
+                    <div class="form-group">
+                        <label for="work-item-type" class="form-label">Work Item Type</label>
+                        <select id="work-item-type" class="form-select" required>
+                            <option value="">Select work item type</option>
+                            <option value="epic">Epic</option>
+                            <option value="feature">Feature</option>
+                            <option value="scenario">Scenario</option>
+                            <option value="user-story">User Story</option>
+                            <option value="comprehensive">All (Epic → Features → Stories)</option>
+                        </select>
+                    </div>
+
+                    <!-- Primary Description -->
+                    <div class="form-group">
+                        <label for="idea-description" class="form-label">
+                            Feature Description
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="idea-description" 
+                            class="form-textarea" 
+                            placeholder="Describe your feature idea, requirement, or user need. Be as detailed as possible about what you want to build and why..."
+                            rows="4"
+                            required
+                        ></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> characters
+                        </div>
+                    </div>
+
+                    <!-- Additional Context Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-domain" class="form-label">Product Domain</label>
+                            <select id="product-domain" class="form-select">
+                                <option value="E-commerce">E-commerce</option>
+                                <option value="SaaS">SaaS Platform</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="FinTech">Financial Technology</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Productivity">Productivity</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Travel">Travel & Hospitality</option>
+                                <option value="Food & Delivery">Food & Delivery</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-user" class="form-label">Target User</label>
+                            <input 
+                                type="text" 
+                                id="target-user" 
+                                class="form-input" 
+                                placeholder="e.g., Business analyst, End consumer, Admin user"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="business-value" class="form-label">Business Value/Goal</label>
+                            <input 
+                                type="text" 
+                                id="business-value" 
+                                class="form-input" 
+                                placeholder="e.g., Increase conversion rate, Improve user experience"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="success-metrics" class="form-label">Success Metrics</label>
+                            <input 
+                                type="text" 
+                                id="success-metrics" 
+                                class="form-input" 
+                                placeholder="e.g., 15% increase in sales, 30% reduction in support tickets"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" id="generate-btn" class="generate-btn">
+                        <span class="btn-text">Generate Work Items</span>
+                        <div class="btn-loading">
+                            <div class="spinner"></div>
+                            <span>Generating...</span>
+                        </div>
+                    </button>
+                </form>
+
+                <!-- Template Examples -->
+                <div class="templates-section">
+                    <h3 class="templates-title">Quick Start Templates</h3>
+                    <div class="templates-grid">
+                        <div class="template-card" data-template="ecommerce">
+                            <div class="template-icon">🛍️</div>
+                            <h4>E-commerce Search</h4>
+                            <p>Product search and filtering system</p>
+                        </div>
+                        <div class="template-card" data-template="dashboard">
+                            <div class="template-icon">📊</div>
+                            <h4>Analytics Dashboard</h4>
+                            <p>Business metrics and KPI visualization</p>
+                        </div>
+                        <div class="template-card" data-template="notifications">
+                            <div class="template-icon">🔔</div>
+                            <h4>Smart Notifications</h4>
+                            <p>Personalized user notification system</p>
+                        </div>
+                        <div class="template-card" data-template="onboarding">
+                            <div class="template-icon">🚀</div>
+                            <h4>User Onboarding</h4>
+                            <p>New user guidance and setup flow</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section class="output-section">
+            <div class="section-content">
+                <div class="output-header">
+                    <h2 class="section-title">Generated Work Items</h2>
+                    <div class="output-actions">
+                        <button id="copy-btn" class="action-btn copy-btn" style="display: none;">
+                            <span class="btn-icon">📋</span>
+                            Copy All
+                        </button>
+                        <button id="regenerate-btn" class="action-btn regenerate-btn" style="display: none;">
+                            <span class="btn-icon">🔄</span>
+                            Regenerate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Placeholder -->
+                <div id="output-placeholder" class="output-placeholder">
+                    <div class="placeholder-icon">📝</div>
+                    <h3>Ready to Generate Work Items</h3>
+                    <p>Fill out the form above and click "Generate Work Items" to create professional epics, features, scenarios, and user stories with acceptance criteria.</p>
+                    <div class="placeholder-features">
+                        <div class="feature-item">✅ Epic and feature breakdown</div>
+                        <div class="feature-item">✅ Detailed acceptance criteria</div>
+                        <div class="feature-item">✅ Dependencies and priorities</div>
+                        <div class="feature-item">✅ Business value alignment</div>
+                    </div>
+                </div>
+
+                <!-- Output Content -->
+                <div id="output-content" class="output-content" style="display: none;">
+                    <div id="work-item-output" class="work-item-output">
+                        <!-- Generated content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 PM Toolkit Hub. Empowering product managers with AI-powered tools.</p>
+                <div class="footer-links">
+                    <a href="pm-toolkit-hub.html">Back to Hub</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="user-story-gpt-working.js"></script>
+</body>
+</html>

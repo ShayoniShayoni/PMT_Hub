@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Persona Chat - PM Toolkit Hub</title>
+    <link rel="stylesheet" href="user-persona-chat.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Back to Hub -->
+        <div class="back-to-hub">
+            <a href="pm-toolkit-hub.html" class="back-link">
+                ← Back to PM Toolkit Hub
+            </a>
+        </div>
+        
+        <!-- Header -->
+        <header class="header">
+            <h1>Interactive User Persona Generator</h1>
+            <p>Create detailed user personas and validate them through AI-powered chat interviews</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Persona Form Section -->
+            <div class="persona-form-section" id="persona-form-section">
+                <div class="section-header">
+                    <h2>🎭 Create Your User Persona</h2>
+                    <p>Fill in the details below to generate a comprehensive user persona</p>
+                </div>
+
+                <form id="persona-form" class="persona-form">
+                    <!-- Persona Identity -->
+                    <div class="form-section">
+                        <h3>🎭 Persona Identity</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="persona-name">Persona Name</label>
+                                <input type="text" id="persona-name" placeholder="e.g., Supportive Sam" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="unique-identifier">Unique Identifier</label>
+                                <input type="text" id="unique-identifier" placeholder="e.g., The Helper">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demographics -->
+                    <div class="form-section">
+                        <h3>👤 Demographics</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" placeholder="e.g., 28" min="16" max="80">
+                            </div>
+                            <div class="form-group">
+                                <label for="job-title">Job Title</label>
+                                <input type="text" id="job-title" placeholder="e.g., Customer Support Manager">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="e.g., San Francisco, CA">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="form-section">
+                        <h3>🎯 Interests</h3>
+                        <div class="interests-grid">
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Tech">
+                                <span class="checkmark">💻</span>
+                                <span class="label">Tech</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Culture">
+                                <span class="checkmark">🎨</span>
+                                <span class="label">Culture</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Travel">
+                                <span class="checkmark">✈️</span>
+                                <span class="label">Travel</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Finance">
+                                <span class="checkmark">💰</span>
+                                <span class="label">Finance</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Entertainment">
+                                <span class="checkmark">🎬</span>
+                                <span class="label">Entertainment</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="Health">
+                                <span class="checkmark">🏃</span>
+                                <span class="label">Health</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Goals -->
+                    <div class="form-section">
+                        <h3>🎯 Goals</h3>
+                        <div class="form-group">
+                            <label for="goals">What does this persona want to achieve using the product?</label>
+                            <textarea id="goals" placeholder="e.g., Provide excellent customer support while reducing response time and handling more complex issues" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Pain Points -->
+                    <div class="form-section">
+                        <h3>⚠️ Pain Points</h3>
+                        <div class="form-group">
+                            <label for="pain-points">What challenges or frustrations does this persona face?</label>
+                            <textarea id="pain-points" placeholder="e.g., Answering repetitive questions, lack of time for complex issues, difficulty tracking customer history" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Behavioral Traits -->
+                    <div class="form-section">
+                        <h3>🧬 Behavioral Traits</h3>
+                        <div class="traits-grid">
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Detail-oriented">
+                                <span class="trait-label">Detail-oriented</span>
+                            </label>
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Curious">
+                                <span class="trait-label">Curious</span>
+                            </label>
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Fast-paced">
+                                <span class="trait-label">Fast-paced</span>
+                            </label>
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Analytical">
+                                <span class="trait-label">Analytical</span>
+                            </label>
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Collaborative">
+                                <span class="trait-label">Collaborative</span>
+                            </label>
+                            <label class="trait-item">
+                                <input type="checkbox" name="traits" value="Tech-savvy">
+                                <span class="trait-label">Tech-savvy</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Product Domain -->
+                    <div class="form-section">
+                        <h3>🏢 Product Domain</h3>
+                        <div class="form-group">
+                            <label for="product-domain">Product Domain</label>
+                            <select id="product-domain" required>
+                                <option value="">Select a domain</option>
+                                <option value="E-commerce">E-commerce</option>
+                                <option value="SaaS">SaaS</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="FinTech">FinTech</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Productivity">Productivity</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Food & Delivery">Food & Delivery</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="generate-persona-btn">
+                        <span class="btn-text">Generate Persona & Start Chat</span>
+                        <div class="btn-loading" style="display: none;">
+                            <div class="spinner"></div>
+                            Generating...
+                        </div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Persona Display Section -->
+            <div class="persona-display-section" id="persona-display-section" style="display: none;">
+                <div class="section-header">
+                    <h2>👤 Your Generated Persona</h2>
+                    <div class="action-buttons">
+                        <button class="edit-persona-btn" id="edit-persona-btn">Edit Persona</button>
+                        <button class="start-chat-btn" id="start-chat-btn">Start Chat Interview</button>
+                    </div>
+                </div>
+                
+                <div class="persona-card" id="persona-card">
+                    <!-- Persona details will be populated here -->
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="chat-section" id="chat-section" style="display: none;">
+                <div class="section-header">
+                    <h2>💬 Chat Interview with <span id="chat-persona-name"></span></h2>
+                    <div class="chat-actions">
+                        <button class="new-question-btn" id="new-question-btn">New Question</button>
+                        <button class="export-chat-btn" id="export-chat-btn">Export Chat</button>
+                        <button class="back-to-persona-btn" id="back-to-persona-btn">Back to Persona</button>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Chat messages will be populated here -->
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="quick-questions">
+                            <button class="quick-question" data-question="What's the most frustrating part of your day?">Most frustrating part?</button>
+                            <button class="quick-question" data-question="What would make your job easier?">What would help?</button>
+                            <button class="quick-question" data-question="How do you currently solve this problem?">Current solution?</button>
+                            <button class="quick-question" data-question="What features would you prioritize?">Priority features?</button>
+                        </div>
+                        
+                        <div class="chat-input-wrapper">
+                            <input type="text" id="chat-input" placeholder="Ask the persona anything..." maxlength="200">
+                            <button id="send-message-btn" class="send-btn">
+                                <span>Send</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="user-persona-chat.js"></script>
+</body>
+</html>

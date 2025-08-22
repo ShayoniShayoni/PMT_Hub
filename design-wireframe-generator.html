@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design & Wireframe Generator - PM Toolkit</title>
+    <link rel="stylesheet" href="design-wireframe-generator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎨 Design & Wireframe Generator</h1>
+            <p>Create interactive prototypes and wireframes with AI-powered design suggestions</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Prompt Section -->
+            <div class="prompt-section" id="prompt-section">
+                <div class="section-header">
+                    <h2>✨ Describe Your Design</h2>
+                    <div class="action-buttons">
+                        <button class="example-btn" id="load-examples-btn">Load Examples</button>
+                        <button class="clear-btn" id="clear-prompt-btn">Clear</button>
+                    </div>
+                </div>
+
+                <form class="prompt-form" id="prompt-form">
+                    <!-- Main Prompt -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="design-prompt">Design Prompt</label>
+                            <textarea 
+                                id="design-prompt" 
+                                placeholder="e.g., Design an ecommerce app for plant lovers with a modern, clean interface. Include product listings, search functionality, shopping cart, and user profiles."
+                                rows="4"
+                                maxlength="500"
+                                required
+                            ></textarea>
+                            <div class="char-count">
+                                <span id="prompt-char-count">0</span>/500
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Design Specifications -->
+                    <div class="form-section">
+                        <h3>🎯 Design Specifications</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="app-type">Application Type</label>
+                                <select id="app-type" required>
+                                    <option value="">Select type</option>
+                                    <option value="mobile-app">Mobile App</option>
+                                    <option value="web-app">Web Application</option>
+                                    <option value="desktop-app">Desktop Application</option>
+                                    <option value="responsive-website">Responsive Website</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="design-style">Design Style</label>
+                                <select id="design-style">
+                                    <option value="modern">Modern & Clean</option>
+                                    <option value="minimalist">Minimalist</option>
+                                    <option value="material">Material Design</option>
+                                    <option value="ios">iOS Human Interface</option>
+                                    <option value="neumorphic">Neumorphic</option>
+                                    <option value="glassmorphic">Glassmorphic</option>
+                                    <option value="dark">Dark Theme</option>
+                                    <option value="colorful">Bold & Colorful</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="target-audience">Target Audience</label>
+                                <select id="target-audience">
+                                    <option value="general">General Users</option>
+                                    <option value="young-adults">Young Adults (18-30)</option>
+                                    <option value="professionals">Professionals</option>
+                                    <option value="seniors">Seniors (50+)</option>
+                                    <option value="tech-savvy">Tech-Savvy Users</option>
+                                    <option value="casual">Casual Users</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Features -->
+                    <div class="form-section">
+                        <h3>⚡ Core Features</h3>
+                        <div class="features-grid">
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="authentication">
+                                <span class="feature-label">User Authentication</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="search">
+                                <span class="feature-label">Search & Filters</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="shopping-cart">
+                                <span class="feature-label">Shopping Cart</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="user-profile">
+                                <span class="feature-label">User Profiles</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="notifications">
+                                <span class="feature-label">Notifications</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="chat-support">
+                                <span class="feature-label">Chat Support</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="analytics">
+                                <span class="feature-label">Analytics Dashboard</span>
+                            </label>
+                            <label class="feature-item">
+                                <input type="checkbox" name="features" value="social-features">
+                                <span class="feature-label">Social Features</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Color Preferences -->
+                    <div class="form-section">
+                        <h3>🎨 Color & Branding</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="primary-color">Primary Color</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" id="primary-color" value="#3b82f6">
+                                    <input type="text" id="primary-color-text" value="#3b82f6" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="brand-name">Brand/App Name (Optional)</label>
+                                <input type="text" id="brand-name" placeholder="e.g., PlantHub">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="form-section">
+                        <h3>⚙️ Advanced Options</h3>
+                        <div class="options-grid">
+                            <label class="option-item">
+                                <input type="checkbox" id="include-interactions" checked>
+                                <span class="option-label">Include Interactions</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="responsive-variants" checked>
+                                <span class="option-label">Responsive Variants</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="component-library">
+                                <span class="option-label">Generate Component Library</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="accessibility-guide">
+                                <span class="option-label">Accessibility Guidelines</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="generate-btn">
+                        <span class="btn-text">🎨 Generate Design & Wireframes</span>
+                        <div class="btn-loading" style="display: none;">
+                            <div class="spinner"></div>
+                            Generating Design...
+                        </div>
+                    </button>
+                </form>
+
+                <!-- Example Prompts -->
+                <div class="examples-section" id="examples-section" style="display: none;">
+                    <h3>💡 Example Prompts</h3>
+                    <div class="examples-grid">
+                        <div class="example-card" data-example="ecommerce">
+                            <div class="example-icon">🛒</div>
+                            <h4>E-commerce Plant Store</h4>
+                            <p>Modern plant shopping app with clean design, product search, and care guides</p>
+                        </div>
+                        <div class="example-card" data-example="fitness">
+                            <div class="example-icon">💪</div>
+                            <h4>Fitness Tracking App</h4>
+                            <p>Health and fitness app with workout tracking, progress charts, and social features</p>
+                        </div>
+                        <div class="example-card" data-example="banking">
+                            <div class="example-icon">💳</div>
+                            <h4>Digital Banking</h4>
+                            <p>Secure banking app with account management, transfers, and financial insights</p>
+                        </div>
+                        <div class="example-card" data-example="education">
+                            <div class="example-icon">📚</div>
+                            <h4>Learning Platform</h4>
+                            <p>Educational app with courses, progress tracking, and interactive content</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Output Section -->
+            <div class="design-output-section" id="design-output-section" style="display: none;">
+                <div class="section-header">
+                    <h2>🎨 Generated Design</h2>
+                    <div class="output-actions">
+                        <button class="view-mode-btn active" data-mode="wireframe">Wireframes</button>
+                        <button class="view-mode-btn" data-mode="prototype">Prototype</button>
+                        <button class="view-mode-btn" data-mode="specs">Design Specs</button>
+                        <button class="export-btn" id="export-design-btn">Export</button>
+                        <button class="new-design-btn" id="new-design-btn">New Design</button>
+                    </div>
+                </div>
+
+                <!-- Wireframe View -->
+                <div class="design-viewer" id="wireframe-view">
+                    <div class="device-frame">
+                        <div class="device-screen" id="wireframe-canvas">
+                            <!-- Generated wireframes will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="wireframe-controls">
+                        <div class="screen-navigation">
+                            <button class="screen-btn active" data-screen="home">Home</button>
+                            <button class="screen-btn" data-screen="product">Product List</button>
+                            <button class="screen-btn" data-screen="detail">Product Detail</button>
+                            <button class="screen-btn" data-screen="cart">Cart</button>
+                            <button class="screen-btn" data-screen="profile">Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prototype View -->
+                <div class="prototype-viewer" id="prototype-view" style="display: none;">
+                    <div class="prototype-frame">
+                        <div class="prototype-screen" id="prototype-canvas">
+                            <!-- Interactive prototype will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="interaction-panel">
+                        <h4>🔗 Interactions</h4>
+                        <div class="interaction-list" id="interaction-list">
+                            <!-- Interaction hotspots will be listed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Specs View -->
+                <div class="specs-viewer" id="specs-view" style="display: none;">
+                    <div class="specs-content">
+                        <div class="specs-section">
+                            <h4>📏 Dimensions & Layout</h4>
+                            <div class="specs-grid" id="layout-specs">
+                                <!-- Layout specifications will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="specs-section">
+                            <h4>🎨 Colors & Typography</h4>
+                            <div class="color-palette" id="color-palette">
+                                <!-- Color palette will be inserted here -->
+                            </div>
+                            <div class="typography-specs" id="typography-specs">
+                                <!-- Typography specifications will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="specs-section">
+                            <h4>🧩 Components</h4>
+                            <div class="component-library" id="component-library">
+                                <!-- Component specifications will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="design-wireframe-generator.js"></script>
+</body>
+</html>

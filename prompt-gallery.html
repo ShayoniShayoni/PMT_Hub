@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Gallery - PM Toolkit Hub</title>
+    <link rel="stylesheet" href="prompt-gallery.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <button class="back-btn" onclick="window.location.href='pm-toolkit-hub.html'">
+                ← Back to Hub
+            </button>
+            <div class="header-content">
+                <h1>🎨 Prompt Gallery</h1>
+                <p>Save, organize, and reuse your best prompts. Share with the community and discover new ideas.</p>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="action-bar">
+                <button class="action-btn primary" onclick="showSavePromptModal()">
+                    ➕ Save New Prompt
+                </button>
+                <button class="action-btn" onclick="showMyPrompts()">
+                    📋 My Prompts
+                </button>
+                <button class="action-btn" onclick="showCommunityPrompts()">
+                    🌍 Community Prompts
+                </button>
+                <button class="action-btn" onclick="showFavorites()">
+                    ⭐ Favorites
+                </button>
+            </div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search prompts by keywords, category, or description..." oninput="searchPrompts()">
+                <button class="search-btn" onclick="searchPrompts()">🔍</button>
+            </div>
+            <div class="filters">
+                <select id="category-filter" onchange="filterPrompts()">
+                    <option value="all">All Categories</option>
+                    <option value="user-stories">User Stories</option>
+                    <option value="product-strategy">Product Strategy</option>
+                    <option value="market-research">Market Research</option>
+                    <option value="competitive-analysis">Competitive Analysis</option>
+                    <option value="user-personas">User Personas</option>
+                    <option value="feature-specs">Feature Specs</option>
+                    <option value="technical-docs">Technical Docs</option>
+                    <option value="go-to-market">Go-to-Market</option>
+                    <option value="data-analysis">Data Analysis</option>
+                    <option value="customer-feedback">Customer Feedback</option>
+                </select>
+                <select id="difficulty-filter" onchange="filterPrompts()">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+                <select id="sort-filter" onchange="sortPrompts()">
+                    <option value="recent">Most Recent</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="alphabetical">A-Z</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Prompts Grid -->
+        <section class="prompts-section">
+            <div class="section-header">
+                <h2 id="section-title">Community Prompts</h2>
+                <span id="prompt-count">24 prompts</span>
+            </div>
+            
+            <div class="prompts-grid" id="prompts-grid">
+                <!-- Sample Community Prompts -->
+                <div class="prompt-card" data-category="user-stories" data-difficulty="beginner" data-popularity="85" data-rating="4.8">
+                    <div class="prompt-header">
+                        <div class="prompt-category">User Stories</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon" onclick="toggleFavorite(this)" title="Add to favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">E-commerce User Story Generator</h3>
+                    <p class="prompt-description">Generate comprehensive user stories for e-commerce features with acceptance criteria and business value.</p>
+                    <div class="prompt-preview">
+                        <code>Create a user story for [feature] in an e-commerce platform targeting [user type]. Include specific acceptance criteria focusing on [business goal] and measure success through [metrics].</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.8</span>
+                            <span class="stat">👍 142</span>
+                            <span class="stat">💬 28</span>
+                        </div>
+                        <div class="prompt-author">by @sarah_pm</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">e-commerce</span>
+                        <span class="tag">user-stories</span>
+                        <span class="tag">acceptance-criteria</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+
+                <div class="prompt-card" data-category="competitive-analysis" data-difficulty="intermediate" data-popularity="72" data-rating="4.5">
+                    <div class="prompt-header">
+                        <div class="prompt-category">Competitive Analysis</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon" onclick="toggleFavorite(this)" title="Add to favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">SWOT Analysis Framework</h3>
+                    <p class="prompt-description">Comprehensive SWOT analysis template for competitive positioning and strategic planning.</p>
+                    <div class="prompt-preview">
+                        <code>Analyze [competitor] in the [industry] market. Create a detailed SWOT analysis covering their strengths, weaknesses, opportunities, and threats. Focus on [specific areas] and compare against [our product].</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.5</span>
+                            <span class="stat">👍 89</span>
+                            <span class="stat">💬 15</span>
+                        </div>
+                        <div class="prompt-author">by @mike_strategy</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">swot</span>
+                        <span class="tag">competitive-analysis</span>
+                        <span class="tag">strategy</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+
+                <div class="prompt-card" data-category="product-strategy" data-difficulty="advanced" data-popularity="95" data-rating="4.9">
+                    <div class="prompt-header">
+                        <div class="prompt-category">Product Strategy</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon favorited" onclick="toggleFavorite(this)" title="Remove from favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">Product-Market Fit Assessment</h3>
+                    <p class="prompt-description">Evaluate product-market fit using multiple frameworks and data points for strategic decision making.</p>
+                    <div class="prompt-preview">
+                        <code>Assess product-market fit for [product] in [market]. Analyze user feedback, retention metrics, NPS scores, and market demand. Provide actionable recommendations for improvement.</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.9</span>
+                            <span class="stat">👍 203</span>
+                            <span class="stat">💬 45</span>
+                        </div>
+                        <div class="prompt-author">by @alex_growth</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">product-market-fit</span>
+                        <span class="tag">strategy</span>
+                        <span class="tag">metrics</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+
+                <div class="prompt-card" data-category="user-personas" data-difficulty="beginner" data-popularity="68" data-rating="4.3">
+                    <div class="prompt-header">
+                        <div class="prompt-category">User Personas</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon" onclick="toggleFavorite(this)" title="Add to favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">B2B Persona Builder</h3>
+                    <p class="prompt-description">Create detailed B2B user personas with job roles, pain points, and decision-making criteria.</p>
+                    <div class="prompt-preview">
+                        <code>Create a detailed B2B persona for [role] at [company size] in [industry]. Include demographics, goals, pain points, decision-making process, and preferred communication channels.</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.3</span>
+                            <span class="stat">👍 76</span>
+                            <span class="stat">💬 12</span>
+                        </div>
+                        <div class="prompt-author">by @jenny_ux</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">b2b</span>
+                        <span class="tag">personas</span>
+                        <span class="tag">user-research</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+
+                <div class="prompt-card" data-category="feature-specs" data-difficulty="intermediate" data-popularity="81" data-rating="4.6">
+                    <div class="prompt-header">
+                        <div class="prompt-category">Feature Specs</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon" onclick="toggleFavorite(this)" title="Add to favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">API Feature Specification</h3>
+                    <p class="prompt-description">Generate comprehensive API feature specifications with technical requirements and use cases.</p>
+                    <div class="prompt-preview">
+                        <code>Create a feature specification for [API feature] that [functionality]. Include endpoints, request/response formats, error handling, rate limits, and integration examples.</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.6</span>
+                            <span class="stat">👍 118</span>
+                            <span class="stat">💬 22</span>
+                        </div>
+                        <div class="prompt-author">by @dev_david</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">api</span>
+                        <span class="tag">specifications</span>
+                        <span class="tag">technical</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+
+                <div class="prompt-card" data-category="data-analysis" data-difficulty="advanced" data-popularity="77" data-rating="4.7">
+                    <div class="prompt-header">
+                        <div class="prompt-category">Data Analysis</div>
+                        <div class="prompt-actions">
+                            <button class="action-icon" onclick="toggleFavorite(this)" title="Add to favorites">⭐</button>
+                            <button class="action-icon" onclick="copyPrompt(this)" title="Copy prompt">📋</button>
+                            <button class="action-icon" onclick="sharePrompt(this)" title="Share prompt">🔗</button>
+                        </div>
+                    </div>
+                    <h3 class="prompt-title">Cohort Analysis Generator</h3>
+                    <p class="prompt-description">Generate cohort analysis insights for user retention and product performance evaluation.</p>
+                    <div class="prompt-preview">
+                        <code>Perform a cohort analysis on [user data] for [time period]. Analyze retention patterns, identify trends, and provide recommendations for improving [specific metric].</code>
+                    </div>
+                    <div class="prompt-meta">
+                        <div class="prompt-stats">
+                            <span class="stat">⭐ 4.7</span>
+                            <span class="stat">👍 94</span>
+                            <span class="stat">💬 18</span>
+                        </div>
+                        <div class="prompt-author">by @analytics_anna</div>
+                    </div>
+                    <div class="prompt-tags">
+                        <span class="tag">cohort-analysis</span>
+                        <span class="tag">retention</span>
+                        <span class="tag">data-science</span>
+                    </div>
+                    <button class="use-prompt-btn" onclick="usePrompt(this)">Use This Prompt</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Save Prompt Modal -->
+        <div id="save-prompt-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Save New Prompt</h2>
+                    <button class="close-btn" onclick="closeModal('save-prompt-modal')">&times;</button>
+                </div>
+                <form id="save-prompt-form">
+                    <div class="form-group">
+                        <label for="prompt-title-input">Prompt Title *</label>
+                        <input type="text" id="prompt-title-input" name="promptTitle" required placeholder="Give your prompt a descriptive title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prompt-description-input">Description</label>
+                        <textarea id="prompt-description-input" name="promptDescription" placeholder="Describe what this prompt does and when to use it"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prompt-content-input">Prompt Content *</label>
+                        <textarea id="prompt-content-input" name="promptContent" required placeholder="Enter your prompt template here. Use [placeholders] for variables."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prompt-category-input">Category</label>
+                            <select id="prompt-category-input" name="promptCategory">
+                                <option value="user-stories">User Stories</option>
+                                <option value="product-strategy">Product Strategy</option>
+                                <option value="market-research">Market Research</option>
+                                <option value="competitive-analysis">Competitive Analysis</option>
+                                <option value="user-personas">User Personas</option>
+                                <option value="feature-specs">Feature Specs</option>
+                                <option value="technical-docs">Technical Docs</option>
+                                <option value="go-to-market">Go-to-Market</option>
+                                <option value="data-analysis">Data Analysis</option>
+                                <option value="customer-feedback">Customer Feedback</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prompt-difficulty-input">Difficulty Level</label>
+                            <select id="prompt-difficulty-input" name="promptDifficulty">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prompt-tags-input">Tags (comma-separated)</label>
+                        <input type="text" id="prompt-tags-input" name="promptTags" placeholder="e.g., strategy, metrics, analysis">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="share-community" name="shareCommunity">
+                            Share with community (others can discover and use this prompt)
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" onclick="closeModal('save-prompt-modal')" class="cancel-button">Cancel</button>
+                        <button type="submit" class="save-button">Save Prompt</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Use Prompt Modal -->
+        <div id="use-prompt-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="use-prompt-title">Use Prompt</h2>
+                    <button class="close-btn" onclick="closeModal('use-prompt-modal')">&times;</button>
+                </div>
+                <div class="prompt-workspace">
+                    <div class="workspace-section">
+                        <h3>Original Prompt</h3>
+                        <div id="original-prompt" class="prompt-display"></div>
+                    </div>
+                    
+                    <div class="workspace-section">
+                        <h3>Customize Variables</h3>
+                        <div id="variables-form" class="variables-container">
+                            <!-- Variables will be dynamically generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="workspace-section">
+                        <h3>Generated Prompt</h3>
+                        <div id="generated-prompt" class="prompt-display editable" contenteditable="true" placeholder="Your customized prompt will appear here..."></div>
+                    </div>
+                    
+                    <div class="workspace-actions">
+                        <button class="action-button" onclick="copyGeneratedPrompt()">📋 Copy Prompt</button>
+                        <button class="action-button" onclick="saveAsNewPrompt()">💾 Save as New</button>
+                        <button class="action-button primary" onclick="useInToolkit()">🚀 Use in Toolkit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="prompt-gallery.js"></script>
+</body>
+</html>
